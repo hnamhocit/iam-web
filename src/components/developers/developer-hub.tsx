@@ -1,12 +1,13 @@
 "use client";
 
-import { ExternalLink, Sparkles } from "lucide-react";
+import { BookOpen, ExternalLink, Package, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AiPromptsTab } from "./ai-prompts-tab";
 import { DeveloperHubHeader } from "./developer-hub-header";
 import { EndpointsSpecCards } from "./endpoints-spec-cards";
 import { PkceFlowDiagram } from "./pkce-flow-diagram";
+import { SecurityArchitectureSection } from "./security-architecture-section";
 
 export { MASTER_PROMPT } from "./developer-hub-data";
 
@@ -60,10 +61,35 @@ export function DeveloperHub({ user }: DeveloperHubProps) {
           </h1>
 
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans max-w-2xl mx-auto">
-            Hướng dẫn chi tiết tích hợp Single Sign-On (SSO) theo chuẩn RFC 6749
-            và RFC 7636. Kết nối các ứng dụng trong hệ sinh thái an toàn, không
-            cần Client Secret tĩnh ở client.
+            Tài liệu tham khảo kỹ thuật (bản chuẩn giao thức gốc) mô tả cách
+            VNTEZ IAM triển khai bảo mật theo chuẩn RFC 6749 &amp; RFC 7636. Với
+            tích hợp thông thường, hãy sử dụng{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground">
+              @vntez/sdk
+            </code>
+            .
           </p>
+
+          {/* SDK Recommendation & Academic Reference Notice */}
+          <div className="mx-auto max-w-2xl rounded-2xl border border-primary/25 bg-primary/[0.04] p-4 sm:p-5 text-left space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <Package className="h-4 w-4 text-primary shrink-0" />
+                <span>Khuyến nghị: Dùng @vntez/sdk cho tích hợp thực tế</span>
+              </div>
+              <code className="rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs text-foreground">
+                bun add @vntez/sdk
+              </code>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed flex items-start gap-2">
+              <BookOpen className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+              <span>
+                Tài liệu API thủ công bên dưới là{" "}
+                <strong className="text-foreground">bản tham khảo học thuật &amp; kiến trúc bảo mật</strong>{" "}
+                (cơ chế PKCE S256, chống CSRF bằng <code className="font-mono text-xs">state</code>, thu hồi mã chống Replay Attack và xác thực JWT RS256/HS256) dành cho việc nghiên cứu hoặc tự triển khai ở tầng thấp.
+              </span>
+            </p>
+          </div>
 
           {/* Quick Links Navigation Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
@@ -72,6 +98,12 @@ export function DeveloperHub({ user }: DeveloperHubProps) {
               className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
             >
               Sơ đồ luồng PKCE
+            </a>
+            <a
+              href="#security"
+              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
+            >
+              Kiến trúc bảo mật
             </a>
             <a
               href="#ep-authorize"
@@ -110,6 +142,7 @@ export function DeveloperHub({ user }: DeveloperHubProps) {
         {activeTab === "api" && (
           <div className="space-y-10">
             <PkceFlowDiagram />
+            <SecurityArchitectureSection />
             <EndpointsSpecCards />
 
             {/* Support / Quick Action Footer Card */}
