@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAuthorizationPkce, redirectMatches, validRedirectUri } from "../security/oauth";
 import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import {
@@ -9,7 +10,10 @@ import {
   saveOAuthCode,
 } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import { ADMIN_USER_ID } from "./constants";
+import { requireGlobalAdmin } from "../security/require-admin";
+import { requireActiveIdentity } from "../security/identity";
+import { supabaseAdmin } from "../supabase/admin";
+import { hashClientSecret } from "../security/credentials";
 
 /**
  * Server Action xử lý người dùng nhấn "Cho phép / Ủy quyền"
@@ -24,13 +28,17 @@ export async function authorizeAppAction(params: {
 }) {
   const supabase = await createClient();
   const {
-    data: { user },
+    data: { user }, error,
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (error || !user) {
     throw new Error("Người dùng chưa đăng nhập");
   }
 
+  await requireActiveIdentity(supabaseAdmin, user.id);
+
+  if (params.appId && params.clientId && params.appId !== params.clientId) throw new Error("Conflicting client identifiers");
+  assertAuthorizationPkce(params.codeChallenge, params.codeChallengeMethod);
   const targetAppId = params.appId || params.clientId;
   if (!targetAppId) {
     throw new Error("Thiếu mã định danh ứng dụng (app_id)");
@@ -48,21 +56,13 @@ export async function authorizeAppAction(params: {
   }
 
   // Đối chiếu redirect_uri có khớp với danh sách đã đăng ký
-  const isMatch = client.redirect_uris.some((uri) => {
-    try {
-      const u1 = new URL(uri);
-      const u2 = new URL(params.redirectUri);
-      return u1.origin === u2.origin && u1.pathname === u2.pathname;
-    } catch {
-      return uri === params.redirectUri;
-    }
-  });
+  const isMatch = redirectMatches(client.redirect_uris, params.redirectUri, client.client_type);
 
   if (!isMatch) {
     throw new Error("Redirect URI không khớp với cấu hình của ứng dụng");
   }
 
-  // 3. Sinh một mã ngẫu nhiên bảo mật cao (64 bytes hex làm auth_code)
+  // 3. Sinh một mã ngẫu nhiên bảo mật cao (32 bytes / 256 bits, encoded as hex)
   const authCode = crypto.randomBytes(32).toString("hex");
 
   // Thời gian hết hạn sau 5 phút
@@ -73,8 +73,8 @@ export async function authorizeAppAction(params: {
     code: authCode,
     client_id: targetAppId,
     user_id: user.id,
-    code_challenge: params.codeChallenge || null,
-    code_challenge_method: params.codeChallengeMethod || "S256",
+    code_challenge: params.codeChallenge,
+    code_challenge_method: "S256",
     redirect_uri: params.redirectUri,
     expires_at: expiresAt,
   });
@@ -98,16 +98,7 @@ export async function authorizeAppAction(params: {
  * Server action tạo ứng dụng Client mới (Chỉ dành cho Admin)
  */
 export async function createClientAction(formData: FormData) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user || user.id !== ADMIN_USER_ID) {
-    return {
-      error: "Chỉ Quản trị viên (Admin) mới có quyền tạo ứng dụng Client.",
-    };
-  }
+  await requireGlobalAdmin();
 
   const name = formData.get("name")?.toString().trim();
   const redirectUrisRaw = formData.get("redirect_uris")?.toString().trim();
@@ -123,7 +114,7 @@ export async function createClientAction(formData: FormData) {
     .map((s) => s.trim())
     .filter(Boolean);
 
-  if (redirect_uris.length === 0) {
+  if (redirect_uris.length === 0 || !redirect_uris.every(uri => validRedirectUri(uri, isConfidential ? "confidential" : "public"))) {
     return { error: "Redirect URI không hợp lệ" };
   }
 
@@ -137,10 +128,7 @@ export async function createClientAction(formData: FormData) {
   if (isConfidential) {
     clientSecret = `vntez_sec_${crypto.randomBytes(24).toString("hex")}`;
     // Băm SHA256 để lưu trữ an toàn
-    clientSecretHash = crypto
-      .createHash("sha256")
-      .update(clientSecret)
-      .digest("hex");
+    clientSecretHash = await hashClientSecret(clientSecret);
   }
 
   const { data, error } = await createApp({
@@ -148,6 +136,7 @@ export async function createClientAction(formData: FormData) {
     name,
     redirect_uris,
     app_secret: clientSecretHash,
+    client_type: isConfidential ? "confidential" : "public",
     description: description || undefined,
     is_internal: false,
     status: "active",
@@ -171,16 +160,7 @@ export async function createClientAction(formData: FormData) {
  * Server action xóa ứng dụng OAuth (Chỉ dành cho Admin)
  */
 export async function deleteClientAction(clientId: string) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user || user.id !== ADMIN_USER_ID) {
-    return {
-      error: "Chỉ Quản trị viên (Admin) mới có quyền xóa ứng dụng Client.",
-    };
-  }
+  await requireGlobalAdmin();
 
   const success = await deleteOAuthClient(clientId);
   if (!success) {

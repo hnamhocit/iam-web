@@ -82,3 +82,5 @@ bun run typecheck
 # Build production
 bun run build
 ```
+
+Shared IAM security status and owner-managed database workflow: [Security notes](./SECURITY.md).

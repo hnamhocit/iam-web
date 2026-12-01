@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
-import { safeReturnTo } from "@/lib/redirect";
+import { safeReturnTo, getNavigationOrigin } from "@/lib/redirect";
 import { cookieDomain, normalizeSupabaseUrl } from "@/lib/supabase/domains";
 
 // Các route công khai không bị chặn redirect về /login
@@ -77,7 +77,7 @@ export async function proxy(request: NextRequest) {
 
   // (A) Chưa login vào route protected -> chuyển hướng đến /login
   if (!isPublic && !user) {
-    const url = request.nextUrl.clone();
+    const url = new URL(request.nextUrl.pathname + request.nextUrl.search, getNavigationOrigin());
     url.pathname = "/login";
     url.searchParams.set("redirect_url", pathname + (search ?? ""));
     return NextResponse.redirect(url);
@@ -90,7 +90,7 @@ export async function proxy(request: NextRequest) {
     );
     if (returnTo) {
       const destination = returnTo.startsWith("/")
-        ? new URL(returnTo, request.url).toString()
+        ? new URL(returnTo, getNavigationOrigin()).toString()
         : returnTo;
       return NextResponse.redirect(destination);
     }

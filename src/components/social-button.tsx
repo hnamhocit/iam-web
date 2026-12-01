@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import type React from "react";
 import { Button } from "@/components/ui/button";
-import { safeReturnTo } from "@/lib/redirect";
+import { safeReturnTo, getNavigationOrigin } from "@/lib/redirect";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { type Provider, useAuthStore } from "@/stores/auth.store";
@@ -38,7 +38,7 @@ export function SocialButton({
 
       // Khởi tạo Supabase client chuẩn trình duyệt để lưu PKCE verifier trực tiếp vào cookie
       const supabase = createClient();
-      const redirectUri = new URL(`${window.location.origin}/auth/callback`);
+      const redirectUri = new URL("/auth/callback", getNavigationOrigin());
       if (returnTo) {
         redirectUri.searchParams.set("redirect_url", returnTo);
       }

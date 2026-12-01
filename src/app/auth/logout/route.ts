@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { safeReturnTo } from "@/lib/redirect";
+import { safeReturnTo, getNavigationOrigin } from "@/lib/redirect";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -18,23 +18,6 @@ export async function OPTIONS() {
   });
 }
 
-function getRequestOrigin(request: Request, requestUrl: URL): string {
-  const forwardedHost =
-    request.headers.get("x-forwarded-host") || request.headers.get("host");
-  const forwardedProto =
-    request.headers.get("x-forwarded-proto") ||
-    (forwardedHost?.includes("localhost") ||
-    forwardedHost?.includes("127.0.0.1")
-      ? "http"
-      : "https");
-
-  return forwardedHost
-    ? `${forwardedProto}://${forwardedHost}`
-    : requestUrl.origin ||
-        process.env.NEXT_PUBLIC_SITE_URL ||
-        "https://vntez-iam.vercel.app";
-}
-
 /**
  * GET /auth/logout: Đăng xuất tập trung SSO (RP-Initiated Logout)
  * Hỗ trợ tham số query: redirect_url hoặc post_logout_redirect_uri
@@ -47,7 +30,7 @@ export async function GET(request: Request) {
     requestUrl.searchParams.get("return_to");
 
   const returnTo = safeReturnTo(rawRedirect);
-  const origin = getRequestOrigin(request, requestUrl);
+  const origin = getNavigationOrigin();
 
   try {
     const supabase = await createClient(request);
@@ -100,7 +83,7 @@ export async function POST(request: Request) {
   }
 
   const returnTo = safeReturnTo(rawRedirect);
-  const origin = getRequestOrigin(request, requestUrl);
+  const origin = getNavigationOrigin();
 
   try {
     const supabase = await createClient(request);

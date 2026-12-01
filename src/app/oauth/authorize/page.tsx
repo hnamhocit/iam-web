@@ -1,3 +1,4 @@
+import { assertAuthorizationPkce, redirectMatches } from "@/lib/security/oauth";
 import crypto from "node:crypto";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -46,6 +47,13 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
 
   // Xác định app identifier: ưu tiên app_id, tương thích ngược client_id
   const targetAppId = app_id || client_id;
+
+  try {
+    if (app_id && client_id && app_id !== client_id) throw new Error();
+    assertAuthorizationPkce(code_challenge, code_challenge_method);
+  } catch {
+    return <OAuthErrorView title="Invalid OAuth request" desc="A valid S256 PKCE request with consistent client identifiers is required." />;
+  }
 
   // 1. Kiểm tra các tham số bắt buộc theo chuẩn OAuth 2.0 PKCE
   if (!targetAppId) {
@@ -116,15 +124,7 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
 
   // Đối chiếu redirect_uri có khớp với danh sách URI đã đăng ký trong bảng apps
   const registeredUris = app.redirect_uris || [];
-  const isRedirectAllowed = registeredUris.some((uri) => {
-    try {
-      const u1 = new URL(uri);
-      const u2 = new URL(redirect_uri);
-      return u1.origin === u2.origin && u1.pathname === u2.pathname;
-    } catch {
-      return uri === redirect_uri;
-    }
-  });
+  const isRedirectAllowed = redirectMatches(registeredUris, redirect_uri, app.client_type);
 
   if (!isRedirectAllowed) {
     return (
@@ -142,8 +142,10 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
   // 3. Kiểm tra phiên đăng nhập hiện tại qua Supabase Auth
   const supabase = await createClient();
   const {
-    data: { user },
+    data: { user }, error: identityError,
   } = await supabase.auth.getUser();
+
+  if (identityError && user) return <OAuthErrorView title="Authentication unavailable" desc="Please sign in again." />;
 
   // Nếu CHƯA ĐĂNG NHẬP: Lưu lại toàn bộ query param và chuyển hướng tới form Login
   if (!user) {
@@ -168,16 +170,17 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
     const authCode = crypto.randomBytes(32).toString("hex");
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
 
-    await saveOAuthCode({
+    const saved = await saveOAuthCode({
       code: authCode,
       client_id: targetAppId,
       user_id: user.id,
-      code_challenge: code_challenge || null,
-      code_challenge_method: code_challenge_method || "S256",
+      code_challenge: code_challenge,
+      code_challenge_method: "S256",
       redirect_uri,
       expires_at: expiresAt,
     });
 
+    if (!saved) return <OAuthErrorView title="Authorization unavailable" desc="Please start a new authorization request." />;
     const targetUrl = new URL(redirect_uri);
     targetUrl.searchParams.set("code", authCode);
     if (state) targetUrl.searchParams.set("state", state);
