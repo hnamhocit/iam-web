@@ -65,8 +65,12 @@ export function TokenEndpointCard({ copiedKey, onCopy }: Props) {
 
       <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
         Gửi mã xác thực kèm <code>code_verifier</code> gốc lên server để nhận
-        JWT Access Token. Cổng xác thực sẽ đối soát băm SHA-256 và lập tức thu
-        hồi mã authorization code để chống tấn công phát lại (Replay Attack).
+        JWT Access Token (hỗ trợ <code>application/json</code>,{" "}
+        <code>application/x-www-form-urlencoded</code> và{" "}
+        <code>multipart/form-data</code>; không bắt buộc{" "}
+        <code>client_secret</code> cho PKCE public client). Cổng xác thực sẽ
+        đối soát băm SHA-256 và lập tức thu hồi mã authorization code để chống
+        tấn công phát lại (Replay Attack).
       </p>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">

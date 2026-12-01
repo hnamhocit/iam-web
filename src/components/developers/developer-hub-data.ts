@@ -23,7 +23,7 @@ Cổng xác thực định danh VNTEZ IAM Gateway:
 
 2. Endpoint Đổi Token (POST):
    URL: ${CANONICAL_GATEWAY_URL}/oauth/token
-   Header: Content-Type: application/json
+   Header: Content-Type: application/json (hỗ trợ cả application/x-www-form-urlencoded và multipart/form-data; không cần client_secret với PKCE public client)
    Payload Body:
    {
      "grant_type": "authorization_code",

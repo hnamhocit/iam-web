@@ -24,7 +24,7 @@ export function LandingHeader({ user }: LandingHeaderProps = {}) {
           <Link href="/" className="flex items-center gap-2.5 group">
             <VntezLogo size={28} />
             <div className="flex items-center gap-1.5 font-bold tracking-tight">
-              <span className="text-base sm:text-lg text-[#F03E2F] transition-opacity group-hover:opacity-90">
+              <span className="text-base sm:text-lg text-primary transition-opacity group-hover:opacity-90">
                 VNTEZ
               </span>
               <span className="rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.2 text-[11px] font-mono font-bold text-primary">

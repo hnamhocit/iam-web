@@ -8,29 +8,17 @@ export default function manifest(): MetadataRoute.Manifest {
       "Cổng định danh và xác thực tập trung cho toàn bộ hệ sinh thái kỹ thuật số VNTEZ.",
     start_url: "/",
     display: "standalone",
-    background_color: "#090D16",
-    theme_color: "#fb291a",
+    background_color: "#FAFAFA",
+    theme_color: "#E5484D",
     categories: ["utilities", "security", "developer"],
     icons: [
       {
-        src: "/icon.svg",
+        src: "/favicon.svg?v=2",
         sizes: "any",
         type: "image/svg+xml",
       },
       {
-        src: "/logo-192.png",
-        sizes: "192x192",
-        type: "image/png",
-        purpose: "any",
-      },
-      {
-        src: "/logo-512.png",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "any",
-      },
-      {
-        src: "/apple-touch-icon.png",
+        src: "/apple-touch-icon.png?v=2",
         sizes: "180x180",
         type: "image/png",
       },
