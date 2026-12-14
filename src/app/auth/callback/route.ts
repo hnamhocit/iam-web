@@ -27,12 +27,12 @@ export async function GET(request: Request) {
     const supabase = await createClient(request);
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      // internal path ("/terms") -> prepend origin; absolute ("https://pomoduo…") -> dùng nguyên; nếu không có -> trực tiếp về VNTEZ Portal
+      // internal path ("/terms") -> prepend origin; absolute ("https://pomoduo…") -> dùng nguyên; nếu không có -> về trang chủ IAM
       const target = returnTo
         ? returnTo.startsWith("/")
           ? `${origin}${returnTo}`
           : returnTo
-        : "https://vntez.vercel.app";
+        : `${origin}/`;
       return NextResponse.redirect(target);
     }
 

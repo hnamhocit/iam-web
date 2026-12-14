@@ -44,7 +44,7 @@ export default async function LoginPage({
     if (returnTo) {
       redirect(returnTo);
     }
-    redirect("https://vntez.vercel.app");
+    redirect("/");
   }
 
   return <LoginContent />;

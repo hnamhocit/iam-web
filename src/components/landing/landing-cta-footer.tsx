@@ -9,20 +9,20 @@ export function LandingCtaFooter() {
   return (
     <>
       {/* 6. PRE-FOOTER CTA SECTION */}
-      <section className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center overflow-hidden">
+      <section className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center overflow-hidden">
         {/* Ambient Glow (Dark Mode Only) */}
         <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[350px] w-[550px] rounded-full bg-primary/15 blur-[140px] hidden dark:block" />
 
-        <div className="relative z-10 rounded-2xl border border-[#E7E5E4] dark:border-stone-800 bg-white dark:bg-card p-8 sm:p-12 shadow-[0_2px_12px_rgba(28,25,23,0.04)] dark:shadow-none space-y-6">
+        <div className="relative z-10 rounded-2xl border border-border bg-card p-8 sm:p-12 shadow-xs space-y-6">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <VntezLogo size={28} />
           </div>
 
           <div className="space-y-3 max-w-2xl mx-auto">
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1C1917] dark:text-white leading-tight">
+            <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
               Sẵn sàng kết nối ứng dụng với VNTEZ IAM?
             </h2>
-            <p className="text-sm sm:text-base text-[#57534E] dark:text-stone-300 leading-relaxed font-sans">
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
               Đăng ký ứng dụng trong cổng quản trị, cấu hình Redirect URI và
               hoàn tất kết nối Single Sign-On chuẩn quốc tế trong chưa đầy 5
               phút.
@@ -33,7 +33,7 @@ export function LandingCtaFooter() {
             <Button
               size="lg"
               asChild
-              className="w-full sm:w-auto rounded-xl px-6 h-11 text-sm sm:text-base font-bold gap-2 bg-[#F03E2F] hover:bg-[#D93224] text-white shadow-[0_4px_14px_rgba(240,62,47,0.22)] border-0 cursor-pointer"
+              className="w-full sm:w-auto rounded-xl px-6 h-11 text-sm sm:text-base font-semibold gap-2 cursor-pointer"
             >
               <Link href="/developers">
                 <span>Vào Developer Hub</span>
@@ -44,7 +44,7 @@ export function LandingCtaFooter() {
               variant="outline"
               size="lg"
               asChild
-              className="w-full sm:w-auto rounded-xl px-6 h-11 text-sm sm:text-base font-medium gap-2 border-stone-200 dark:border-stone-800 bg-white dark:bg-card hover:bg-stone-50 dark:hover:bg-stone-800/50 text-[#1C1917] dark:text-stone-100 shadow-[0_1px_2px_rgba(28,25,23,0.03)] cursor-pointer"
+              className="w-full sm:w-auto rounded-xl px-6 h-11 text-sm sm:text-base font-medium gap-2 cursor-pointer"
             >
               <Link href="/login">
                 <span>Đăng nhập</span>

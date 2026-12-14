@@ -38,7 +38,7 @@ const SECURITY_PILLARS = [
     title: "4. Audience-Scoped Identity & RBAC",
     badge: "Zero-Trust",
     points: [
-      "JWT Access Token được ký RS256/HS256 và có thể xác minh công khai qua /.well-known/jwks.json.",
+      "JWT Access Token được ký RS256/HS256 và gắn chặt với client_id đích qua claim aud.",
       "Tại /oauth/userinfo, server kiểm tra trạng thái active của cả user lẫn app đích (audience).",
       "Nếu gửi đồng thời header X-App-Id và query ?app_id=, hai giá trị phải khớp nhau; quyền (roles, permissions) được cô lập theo từng app.",
     ],
@@ -50,11 +50,11 @@ export function SecurityArchitectureSection() {
     <section id="security" className="scroll-mt-24 space-y-6">
       <div className="space-y-2">
         <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-          Kiến trúc bảo mật &amp; Cơ chế hoạt động thực tế
+          3. Kiến trúc bảo mật &amp; Cơ chế hoạt động thực tế
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
-          Mô tả chi tiết cách VNTEZ IAM xử lý mật mã, chống tấn công phát lại
-          và cô lập quyền hạn ở tầng giao thức.
+          Mô tả chi tiết cách VNTEZ IAM xử lý mật mã, chống tấn công phát lại và
+          cô lập quyền hạn ở tầng giao thức.
         </p>
       </div>
 

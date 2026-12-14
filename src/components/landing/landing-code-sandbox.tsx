@@ -21,7 +21,10 @@ export function LandingCodeSandbox() {
   };
 
   return (
-    <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <section
+      id="sandbox"
+      className="scroll-mt-20 relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-border/50"
+    >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
         <div className="space-y-2">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">

@@ -7,7 +7,7 @@ import { LogoutEndpointCard } from "./endpoints/logout-card";
 import { TokenEndpointCard } from "./endpoints/token-card";
 import { UserinfoEndpointCard } from "./endpoints/userinfo-card";
 
-export function EndpointsSpecCards() {
+export function EndpointsSpecCards({ gatewayUrl }: { gatewayUrl?: string }) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const copy = (text: string, key: string) => {
@@ -18,11 +18,11 @@ export function EndpointsSpecCards() {
 
   return (
     <div className="space-y-6">
-      <AuthorizeEndpointCard copiedKey={copiedKey} onCopy={copy} />
-      <TokenEndpointCard copiedKey={copiedKey} onCopy={copy} />
-      <UserinfoEndpointCard copiedKey={copiedKey} onCopy={copy} />
-      <LogoutEndpointCard copiedKey={copiedKey} onCopy={copy} />
-      <DiscoveryEndpointCard copiedKey={copiedKey} onCopy={copy} />
+      <AuthorizeEndpointCard copiedKey={copiedKey} onCopy={copy} gatewayUrl={gatewayUrl} />
+      <TokenEndpointCard copiedKey={copiedKey} onCopy={copy} gatewayUrl={gatewayUrl} />
+      <UserinfoEndpointCard copiedKey={copiedKey} onCopy={copy} gatewayUrl={gatewayUrl} />
+      <LogoutEndpointCard copiedKey={copiedKey} onCopy={copy} gatewayUrl={gatewayUrl} />
+      <DiscoveryEndpointCard copiedKey={copiedKey} onCopy={copy} gatewayUrl={gatewayUrl} />
     </div>
   );
 }

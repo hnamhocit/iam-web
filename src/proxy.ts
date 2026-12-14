@@ -94,7 +94,7 @@ export async function proxy(request: NextRequest) {
         : returnTo;
       return NextResponse.redirect(destination);
     }
-    return NextResponse.redirect("https://vntez.vercel.app");
+    return NextResponse.redirect(new URL("/", getNavigationOrigin()));
   }
 
   return response;

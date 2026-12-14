@@ -2,35 +2,41 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ModeToggle } from "@/components/ThemeToggle";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { VntezLogo } from "@/components/ui/vntez-logo";
 
 export type LegalAccent = "primary" | "success" | "info";
 
 const A: Record<
   LegalAccent,
-  { num: string; marker: string; link: string; chip: string; badge: string }
+  {
+    numBadge: string;
+    marker: string;
+    link: string;
+    chip: string;
+    badge: string;
+  }
 > = {
   primary: {
-    num: "text-primary",
+    numBadge: "border-primary/25 bg-primary/10 text-primary",
     marker: "[&_li::marker]:text-primary",
     link: "text-primary decoration-primary/30 underline-offset-4 hover:decoration-primary/70",
     chip: "border-primary/25 bg-primary/10 text-primary",
-    badge: "text-primary",
+    badge: "border-primary/25 bg-primary/10 text-primary",
   },
   success: {
-    num: "text-emerald-500",
+    numBadge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-500",
     marker: "[&_li::marker]:text-emerald-500",
     link: "text-emerald-500 decoration-emerald-500/30 underline-offset-4 hover:decoration-emerald-500/70",
     chip: "border-emerald-500/25 bg-emerald-500/10 text-emerald-500",
-    badge: "text-emerald-500",
+    badge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-500",
   },
   info: {
-    num: "text-sky-500",
+    numBadge: "border-sky-500/25 bg-sky-500/10 text-sky-500",
     marker: "[&_li::marker]:text-sky-500",
     link: "text-sky-500 decoration-sky-500/30 underline-offset-4 hover:decoration-sky-500/70",
     chip: "border-sky-500/25 bg-sky-500/10 text-sky-500",
-    badge: "text-sky-500",
+    badge: "border-sky-500/25 bg-sky-500/10 text-sky-500",
   },
 };
 
@@ -49,20 +55,22 @@ export function LegalSection({
 }) {
   const a = A[accent];
   return (
-    <section>
-      <header className="mb-5 flex items-baseline gap-3 border-b border-border pb-3">
+    <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs">
+      <header className="mb-4 flex items-center gap-3 border-b border-border/60 pb-3.5">
         {n != null && (
-          <span className={`font-mono text-xs tabular-nums ${a.num}`}>
+          <span
+            className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md border px-1.5 font-mono text-xs font-bold tabular-nums ${a.numBadge}`}
+          >
             {pad(n)}
           </span>
         )}
-        <h2 className="text-xl font-bold tracking-tight text-foreground">
+        <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground">
           {title}
         </h2>
       </header>
 
       <div
-        className={`space-y-3 text-[15px] leading-7 text-foreground/80 [&_strong]:text-foreground [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 ${a.marker}`}
+        className={`space-y-3 text-sm sm:text-[15px] leading-7 text-muted-foreground [&_strong]:text-foreground [&_strong]:font-semibold [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 ${a.marker}`}
       >
         {children}
       </div>
@@ -92,7 +100,7 @@ export function LegalShell({
   updatedAt,
   badge,
   accent = "primary",
-  backHref = "/login",
+  backHref = "/",
   footerLink,
   children,
 }: {
@@ -106,57 +114,85 @@ export function LegalShell({
 }) {
   const a = A[accent];
   return (
-    <div className="relative min-h-screen w-full bg-background text-foreground transition-colors">
-      <div className="mx-auto w-full max-w-3xl px-6 py-12 md:py-20">
-        <div className="mb-10 flex items-center justify-between">
-          <Button variant="outline" size="sm" asChild className="gap-2">
-            <Link href={backHref}>
-              <ArrowLeft className="h-4 w-4" />
-              <span>Quay lại</span>
+    <div className="min-h-screen w-full bg-background text-foreground transition-colors">
+      {/* Compact Sticky Top Bar */}
+      <div className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-sm font-bold text-foreground hover:opacity-85 transition-opacity"
+            >
+              <VntezLogo size={24} />
+              <span className="font-display">VNTEZ</span>
+              <span className="rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-primary">
+                IAM
+              </span>
             </Link>
-          </Button>
-          <ModeToggle />
-        </div>
+          </div>
 
-        <header className="mb-12">
-          <div className="mb-4 flex items-center gap-3">
-            <img
-              src="/logo.svg"
-              alt="VNTEZ IAM"
-              className="h-7 w-7 rounded-md"
-            />
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="h-8 gap-1.5 rounded-lg text-xs text-muted-foreground hover:text-foreground"
+            >
+              <Link href={backHref}>
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Quay lại</span>
+              </Link>
+            </Button>
+            <ModeToggle />
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 py-10 sm:py-16">
+        <header className="mb-10 space-y-4 border-b border-border/60 pb-8">
+          <div className="flex flex-wrap items-center gap-3">
             <span
-              className={`font-mono text-xs uppercase tracking-[0.22em] font-bold ${a.badge}`}
+              className={`inline-flex items-center rounded-full border px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${a.badge}`}
             >
               {badge}
             </span>
+            <span className="text-xs text-muted-foreground">
+              Cập nhật lần cuối:{" "}
+              <span className="font-mono font-medium text-foreground">
+                {updatedAt}
+              </span>
+            </span>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground md:text-5xl">
+
+          <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-foreground">
             {title}
           </h1>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Cập nhật lần cuối:{" "}
-            <span className="font-mono text-foreground/90 font-medium">
-              {updatedAt}
-            </span>
-          </p>
         </header>
 
-        <article className="space-y-10">{children}</article>
+        <article className="space-y-6">{children}</article>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <footer className="mt-14 flex flex-col gap-3 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} VNTEZ Cloud. All rights reserved.
           </p>
-          {footerLink && (
+          <div className="flex items-center gap-4">
             <Link
-              href={footerLink.href}
-              className={`text-sm font-medium underline ${a.link}`}
+              href="/"
+              className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
-              {footerLink.label}
+              Trang chủ
             </Link>
-          )}
-        </div>
+            {footerLink && (
+              <Link
+                href={footerLink.href}
+                className={`text-sm font-semibold underline ${a.link}`}
+              >
+                {footerLink.label}
+              </Link>
+            )}
+          </div>
+        </footer>
       </div>
     </div>
   );

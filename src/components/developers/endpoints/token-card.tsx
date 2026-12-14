@@ -5,13 +5,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CodeHighlighter } from "../code-highlighter";
 
+import { CANONICAL_GATEWAY_URL } from "../developer-hub-data";
+
 interface Props {
   copiedKey: string | null;
   onCopy: (text: string, key: string) => void;
+  gatewayUrl?: string;
 }
 
-export function TokenEndpointCard({ copiedKey, onCopy }: Props) {
-  const curlCmd = `curl -X POST "https://vntez-iam.vercel.app/oauth/token" \\
+export function TokenEndpointCard({
+  copiedKey,
+  onCopy,
+  gatewayUrl = CANONICAL_GATEWAY_URL,
+}: Props) {
+  const curlCmd = `curl -X POST "${gatewayUrl}/oauth/token" \\
   -H "Content-Type: application/json" \\
   -d '{
     "grant_type": "authorization_code",
@@ -25,7 +32,7 @@ export function TokenEndpointCard({ copiedKey, onCopy }: Props) {
   "access_token": "eyJhbGciOiJSUzI1NiIs...",
   "token_type": "Bearer",
   "expires_in": 3600,
-  "scope": "openid profile email roles permissions"
+  "scope": "openid profile email"
 }`;
 
   return (

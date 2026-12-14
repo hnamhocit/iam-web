@@ -5,13 +5,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CodeHighlighter } from "../code-highlighter";
 
+import { CANONICAL_GATEWAY_URL } from "../developer-hub-data";
+
 interface Props {
   copiedKey: string | null;
   onCopy: (text: string, key: string) => void;
+  gatewayUrl?: string;
 }
 
-export function UserinfoEndpointCard({ copiedKey, onCopy }: Props) {
-  const curlCmd = `curl -X GET "https://vntez-iam.vercel.app/oauth/userinfo" \\
+export function UserinfoEndpointCard({
+  copiedKey,
+  onCopy,
+  gatewayUrl = CANONICAL_GATEWAY_URL,
+}: Props) {
+  const curlCmd = `curl -X GET "${gatewayUrl}/oauth/userinfo" \\
   -H "Authorization: Bearer <access_token>"`;
 
   const profileJson = `{
@@ -21,14 +28,9 @@ export function UserinfoEndpointCard({ copiedKey, onCopy }: Props) {
   "name": "Hoàng Nam",
   "avatar": "https://avatars.githubusercontent.com/u/102873",
   "picture": "https://avatars.githubusercontent.com/u/102873",
-  "app_id": null,
-  "role": "admin",
-  "roles": [
-    "admin"
-  ],
-  "permissions": [
-    "*:*"
-  ]
+  "app_id": "solotype",
+  "roles": [],
+  "permissions": []
 }`;
 
   return (
@@ -67,11 +69,14 @@ export function UserinfoEndpointCard({ copiedKey, onCopy }: Props) {
       </div>
 
       <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
-        Truy vấn thông tin định danh và ma trận quyền hạn (RBAC) đã được đồng
-        bộ. Mặc định trả về quyền Root hệ thống (<code>app_id: null</code>). Để
-        lấy quyền chuyên biệt theo từng app vệ tinh, truyền thêm query{" "}
+        Truy vấn thông tin định danh và quyền hạn của user trong ứng dụng gắn
+        với claim <code>aud</code> của access token. Nếu truyền thêm query{" "}
         <code>?app_id=&lt;appId&gt;</code> hoặc header{" "}
-        <code>X-App-Id: &lt;appId&gt;</code>.
+        <code>X-App-Id: &lt;appId&gt;</code>, giá trị phải khớp với{" "}
+        <code>aud</code> của token (nếu lệch sẽ trả về <code>401</code>). Khi
+        user chưa được gán vai trò trong app, <code>roles</code> và{" "}
+        <code>permissions</code> là mảng rỗng (<code>role</code> không được
+        trả về).
       </p>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">

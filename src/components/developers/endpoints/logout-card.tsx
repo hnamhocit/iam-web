@@ -5,18 +5,25 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CodeHighlighter } from "../code-highlighter";
 
+import { CANONICAL_GATEWAY_URL } from "../developer-hub-data";
+
 interface Props {
   copiedKey: string | null;
   onCopy: (text: string, key: string) => void;
+  gatewayUrl?: string;
 }
 
-export function LogoutEndpointCard({ copiedKey, onCopy }: Props) {
+export function LogoutEndpointCard({
+  copiedKey,
+  onCopy,
+  gatewayUrl = CANONICAL_GATEWAY_URL,
+}: Props) {
   const curlCmd = `# 1. Đăng xuất bằng trình duyệt (Chuyển hướng người dùng)
 # IAM huỷ phiên SSO cookie và redirect về URL của ứng dụng vệ tinh
-https://vntez-iam.vercel.app/auth/logout?redirect_url=https://your-app.com/login
+${gatewayUrl}/auth/logout?redirect_url=https://your-app.com/login
 
 # 2. Hoặc gọi bằng cURL / Fetch API (POST JSON)
-curl -X POST "https://vntez-iam.vercel.app/auth/logout" \\
+curl -X POST "${gatewayUrl}/auth/logout" \\
   -H "Content-Type: application/json" \\
   -d '{
     "redirect_url": "https://your-app.com/login"

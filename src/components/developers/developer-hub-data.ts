@@ -37,13 +37,13 @@ Cổng xác thực định danh VNTEZ IAM Gateway:
      "access_token": "eyJhbGciOi...",
      "token_type": "Bearer",
      "expires_in": 3600,
-     "scope": "openid profile email roles permissions"
+     "scope": "openid profile email"
    }
 
 3. Endpoint Lấy Thông Tin Người Dùng & Phân Quyền (GET):
    URL: ${CANONICAL_GATEWAY_URL}/oauth/userinfo
    Header: Authorization: Bearer <access_token>
-   Optional Header: X-App-Id: <app_id> (hoặc query ?app_id=<app_id>)
+   Optional Header: X-App-Id: <app_id> (hoặc query ?app_id=<app_id>, phải khớp với aud của token)
    Response (200 OK):
    {
      "sub": "usr_94e21a8c-7f5b-42b1",
@@ -52,10 +52,9 @@ Cổng xác thực định danh VNTEZ IAM Gateway:
      "name": "Hoàng Nam",
      "avatar": "https://avatars.githubusercontent.com/u/102873",
      "picture": "https://avatars.githubusercontent.com/u/102873",
-     "app_id": "solotype", // null nếu là Root, hoặc ID app vệ tinh (ví dụ: "solotype")
-     "role": "admin", // Vai trò chính trong app này
-     "roles": ["admin"], // Danh sách vai trò trong app này
-     "permissions": ["*:*"] // Quyền hạn tương ứng trong app này
+     "app_id": "solotype",
+     "roles": [],
+     "permissions": []
    }
 
 4. Endpoint Đăng Xuất Tập Trung Single Sign-Out (GET hoặc POST):

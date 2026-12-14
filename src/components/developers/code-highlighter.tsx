@@ -4,7 +4,7 @@ import type React from "react";
 
 interface CodeHighlighterProps {
   code: string;
-  language?: "curl" | "json" | "http";
+  language?: "curl" | "json" | "http" | "ts" | "typescript";
   className?: string;
 }
 
@@ -211,6 +211,85 @@ function highlightJsonLine(line: string, index: number) {
   );
 }
 
+function highlightTsLine(line: string, index: number) {
+  const trimmed = line.trim();
+  if (trimmed.startsWith("//")) {
+    return (
+      <div key={index} className="text-slate-500 italic">
+        {line}
+      </div>
+    );
+  }
+
+  const parts: React.ReactNode[] = [];
+  let keyIdx = 0;
+
+  const tsRegex =
+    /(\/\/.*$)|("[^"]*"|'[^']*'|`[^`]*`)|(\b(?:import|from|export|async|function|const|let|await|return|new|type|interface)\b)|(\b(?:string|number|boolean|Promise|URL)\b)|(\b[A-Za-z_][A-Za-z0-9_]*(?=\())/g;
+
+  let match: RegExpExecArray | null;
+  let lastIndex = 0;
+
+  while ((match = tsRegex.exec(line)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(
+        <span key={keyIdx++} className="text-slate-200">
+          {line.slice(lastIndex, match.index)}
+        </span>,
+      );
+    }
+
+    const token = match[0];
+    if (match[1]) {
+      parts.push(
+        <span key={keyIdx++} className="text-slate-500 italic">
+          {token}
+        </span>,
+      );
+    } else if (match[2]) {
+      parts.push(
+        <span key={keyIdx++} className="text-amber-300">
+          {token}
+        </span>,
+      );
+    } else if (match[3]) {
+      parts.push(
+        <span key={keyIdx++} className="text-rose-400 font-semibold">
+          {token}
+        </span>,
+      );
+    } else if (match[4]) {
+      parts.push(
+        <span key={keyIdx++} className="text-cyan-300">
+          {token}
+        </span>,
+      );
+    } else if (match[5]) {
+      parts.push(
+        <span key={keyIdx++} className="text-emerald-400">
+          {token}
+        </span>,
+      );
+    }
+
+    lastIndex = tsRegex.lastIndex;
+  }
+
+  if (lastIndex < line.length) {
+    parts.push(
+      <span key={keyIdx++} className="text-slate-200">
+        {line.slice(lastIndex)}
+      </span>,
+    );
+  }
+
+  return (
+    <div key={index} className="min-h-[1.5rem]">
+      {parts.length > 0 ? parts : "\u00A0"}
+    </div>
+  );
+}
+
 export function CodeHighlighter({
   code,
   language = "curl",
@@ -218,18 +297,24 @@ export function CodeHighlighter({
 }: CodeHighlighterProps) {
   const lines = code.trim().split("\n");
 
+  const isTs = language === "ts" || language === "typescript";
   const isJson =
-    language === "json" ||
-    code.trim().startsWith("{") ||
-    code.trim().startsWith("[");
+    !isTs &&
+    (language === "json" ||
+      code.trim().startsWith("{") ||
+      code.trim().startsWith("["));
 
   return (
     <div
-      className={`font-mono text-[18px] leading-[1.75] overflow-x-auto text-slate-200 select-text ${className}`}
+      className={`font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-200 select-text ${className}`}
     >
       <pre className="whitespace-pre">
         {lines.map((line, idx) =>
-          isJson ? highlightJsonLine(line, idx) : highlightCurlLine(line, idx),
+          isTs
+            ? highlightTsLine(line, idx)
+            : isJson
+              ? highlightJsonLine(line, idx)
+              : highlightCurlLine(line, idx),
         )}
       </pre>
     </div>

@@ -1,11 +1,12 @@
 "use client";
 
-import { BookOpen, ExternalLink, Package, Sparkles } from "lucide-react";
+import { ExternalLink, Package, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AiPromptsTab } from "./ai-prompts-tab";
 import { DeveloperHubHeader } from "./developer-hub-header";
 import { EndpointsSpecCards } from "./endpoints-spec-cards";
+import { JwtVerificationSection } from "./jwt-verification-section";
 import { PkceFlowDiagram } from "./pkce-flow-diagram";
 import { SecurityArchitectureSection } from "./security-architecture-section";
 
@@ -21,7 +22,28 @@ interface DeveloperHubProps {
   siteUrl?: string;
 }
 
-export function DeveloperHub({ user }: DeveloperHubProps) {
+const DOC_SECTIONS = [
+  {
+    group: "Nguyên lý hoạt động",
+    items: [
+      { id: "flow", label: "1. Luồng OAuth 2.0 PKCE" },
+      { id: "jwt-verify", label: "2. Verify JWT Local & JWKS" },
+      { id: "security", label: "3. Kiến trúc bảo mật" },
+    ],
+  },
+  {
+    group: "API Endpoints",
+    items: [
+      { id: "ep-authorize", label: "GET /oauth/authorize" },
+      { id: "ep-token", label: "POST /oauth/token" },
+      { id: "ep-userinfo", label: "GET /oauth/userinfo" },
+      { id: "ep-logout", label: "GET/POST /auth/logout" },
+      { id: "ep-discovery", label: "OIDC Discovery & JWKS" },
+    ],
+  },
+];
+
+export function DeveloperHub({ user, siteUrl }: DeveloperHubProps) {
   const [activeTab, setActiveTab] = useState<"api" | "prompts">("api");
 
   // Read query param ?tab=prompts from URL
@@ -52,136 +74,129 @@ export function DeveloperHub({ user }: DeveloperHubProps) {
         onTabChange={changeTab}
       />
 
-      <main className="w-full max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-16 space-y-12">
-        {/* Page Hero Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.15]">
-            Tài liệu kỹ thuật & <br />
-            <span className="text-primary">OAuth 2.0 PKCE Endpoints.</span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans max-w-2xl mx-auto">
-            Tài liệu tham khảo kỹ thuật (bản chuẩn giao thức gốc) mô tả cách
-            VNTEZ IAM triển khai bảo mật theo chuẩn RFC 6749 &amp; RFC 7636. Với
-            tích hợp thông thường, hãy sử dụng{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground">
-              @vntez/sdk
-            </code>
-            .
-          </p>
-
-          {/* SDK Recommendation & Academic Reference Notice */}
-          <div className="mx-auto max-w-2xl rounded-2xl border border-primary/25 bg-primary/[0.04] p-4 sm:p-5 text-left space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <Package className="h-4 w-4 text-primary shrink-0" />
-                <span>Khuyến nghị: Dùng @vntez/sdk cho tích hợp thực tế</span>
-              </div>
-              <code className="rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs text-foreground">
-                bun add @vntez/sdk
-              </code>
-            </div>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed flex items-start gap-2">
-              <BookOpen className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
-              <span>
-                Tài liệu API thủ công bên dưới là{" "}
-                <strong className="text-foreground">bản tham khảo học thuật &amp; kiến trúc bảo mật</strong>{" "}
-                (cơ chế PKCE S256, chống CSRF bằng <code className="font-mono text-xs">state</code>, thu hồi mã chống Replay Attack và xác thực JWT RS256/HS256) dành cho việc nghiên cứu hoặc tự triển khai ở tầng thấp.
-              </span>
-            </p>
-          </div>
-
-          {/* Quick Links Navigation Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-            <a
-              href="#flow"
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
-            >
-              Sơ đồ luồng PKCE
-            </a>
-            <a
-              href="#security"
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
-            >
-              Kiến trúc bảo mật
-            </a>
-            <a
-              href="#ep-authorize"
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
-            >
-              GET /oauth/authorize
-            </a>
-            <a
-              href="#ep-token"
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
-            >
-              POST /oauth/token
-            </a>
-            <a
-              href="#ep-userinfo"
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
-            >
-              GET /oauth/userinfo
-            </a>
-            <a
-              href="#ep-logout"
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
-            >
-              GET/POST /auth/logout
-            </a>
-            <a
-              href="#ep-discovery"
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
-            >
-              Discovery OIDC
-            </a>
-          </div>
-        </div>
-
-        {/* TAB 1: API & Sơ đồ Luồng */}
+      <main className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12">
+        {/* TAB 1: Tài liệu API & Nguyên lý hoạt động */}
         {activeTab === "api" && (
-          <div className="space-y-10">
-            <PkceFlowDiagram />
-            <SecurityArchitectureSection />
-            <EndpointsSpecCards />
-
-            {/* Support / Quick Action Footer Card */}
-            <div className="rounded-2xl border border-border/80 bg-muted/20 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="space-y-1.5 text-center sm:text-left">
-                <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
-                  Cần mẫu Prompt cho AI để sinh mã tự động?
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  Chuyển sang tab &quot;Prompts AI&quot; để copy 1-click prompt
-                  tối ưu cho Cursor, Claude Code, Windsurf.
+          <div className="space-y-8">
+            {/* Compact Hero + SDK Quick Bar */}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-border/60">
+              <div className="space-y-2 max-w-2xl">
+                <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary">
+                  OAuth 2.0 PKCE · OpenID Connect
+                </span>
+                <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                  Tài liệu tích hợp &amp; Nguyên lý hoạt động
+                </h1>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Tổng quan luồng xác thực PKCE, cách verify JWT local qua JWKS
+                  và đặc tả chi tiết các REST endpoints.
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => changeTab("prompts")}
-                  className="rounded-xl font-semibold gap-1.5 h-9"
+              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-xs shrink-0">
+                <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                  <Package className="h-4 w-4 text-primary" />
+                  <span>SDK tích hợp nhanh:</span>
+                </div>
+                <code className="rounded-lg border border-border bg-muted px-2.5 py-1 font-mono text-xs text-foreground">
+                  bun add @vntez/sdk
+                </code>
+              </div>
+            </div>
+
+            {/* Mobile Section Quick Jump */}
+            <div className="flex lg:hidden items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+              {DOC_SECTIONS.flatMap((group) => group.items).map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors"
                 >
-                  <Sparkles className="size-4 text-primary" />
-                  <span>Xem Prompts AI</span>
-                </Button>
-                <Button
-                  size="sm"
-                  asChild
-                  className="rounded-xl font-semibold shadow-xs h-9"
-                >
-                  <a
-                    href="https://vntez-console.vercel.app"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="gap-1.5"
-                  >
-                    <span>Mở VNTEZ Console</span>
-                    <ExternalLink className="size-3.5" />
-                  </a>
-                </Button>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+
+            {/* Two-Column Docs Layout: Sticky Sidebar TOC + Main Content */}
+            <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 xl:gap-10 items-start">
+              <aside className="hidden lg:block sticky top-20 space-y-6 rounded-2xl border border-border bg-card/50 p-4">
+                {DOC_SECTIONS.map((group) => (
+                  <div key={group.group} className="space-y-2">
+                    <h3 className="px-2 font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      {group.group}
+                    </h3>
+                    <nav className="space-y-1">
+                      {group.items.map((item) => (
+                        <a
+                          key={item.id}
+                          href={`#${item.id}`}
+                          className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </nav>
+                  </div>
+                ))}
+              </aside>
+
+              <div className="space-y-10 min-w-0">
+                <PkceFlowDiagram />
+                <JwtVerificationSection gatewayUrl={siteUrl} />
+                <SecurityArchitectureSection />
+
+                <div className="pt-2 space-y-6">
+                  <div className="space-y-1">
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                      Đặc tả REST Endpoints
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                      Chi tiết tham số request/response khi tự triển khai giao
+                      thức ở tầng thấp.
+                    </p>
+                  </div>
+                  <EndpointsSpecCards gatewayUrl={siteUrl} />
+                </div>
+
+                {/* Support / Quick Action Footer Card */}
+                <div className="rounded-2xl border border-border/80 bg-muted/20 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                  <div className="space-y-1.5 text-center sm:text-left">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
+                      Cần mẫu Prompt cho AI để sinh mã tự động?
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground">
+                      Chuyển sang tab &quot;Prompts AI&quot; để copy 1-click
+                      prompt tối ưu cho Cursor, Claude Code, Windsurf.
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => changeTab("prompts")}
+                      className="rounded-xl font-semibold gap-1.5 h-9"
+                    >
+                      <Sparkles className="size-4 text-primary" />
+                      <span>Xem Prompts AI</span>
+                    </Button>
+                    <Button
+                      size="sm"
+                      asChild
+                      className="rounded-xl font-semibold shadow-xs h-9"
+                    >
+                      <a
+                        href="https://vntez-console.vercel.app"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="gap-1.5"
+                      >
+                        <span>Mở VNTEZ Console</span>
+                        <ExternalLink className="size-3.5" />
+                      </a>
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

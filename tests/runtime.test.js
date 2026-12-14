@@ -148,7 +148,7 @@ test("callback/logout ignore hostile Host and reject untrusted return URLs", asy
   const internal = await callback(new Request("https://issuer.test/auth/callback?code=fixture&redirect_url=%2Fsettings", { headers }));
   expect(internal.headers.get("Location")).toBe("https://issuer.test/settings");
   const external = await callback(new Request("https://issuer.test/auth/callback?code=fixture&redirect_url=https%3A%2F%2Fevil.test%2F", { headers }));
-  expect(new URL(external.headers.get("Location")).hostname).toBe("vntez.vercel.app");
+  expect(external.headers.get("Location")).toBe("https://issuer.test/");
   const result = await logout(new Request("https://issuer.test/auth/logout?redirect_url=https%3A%2F%2Fevil.test%2F", { headers }));
   expect(result.headers.get("Location")).toBe("https://issuer.test/login?logged_out=true");
 });

@@ -9,10 +9,15 @@ import { CANONICAL_GATEWAY_URL } from "../developer-hub-data";
 interface Props {
   copiedKey: string | null;
   onCopy: (text: string, key: string) => void;
+  gatewayUrl?: string;
 }
 
-export function AuthorizeEndpointCard({ copiedKey, onCopy }: Props) {
-  const url = `${CANONICAL_GATEWAY_URL}/oauth/authorize?client_id=vntez_c18f43a315d368109d4d8aca&redirect_uri=https://your-app.com/callback&response_type=code&state=xyz123abc&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256`;
+export function AuthorizeEndpointCard({
+  copiedKey,
+  onCopy,
+  gatewayUrl = CANONICAL_GATEWAY_URL,
+}: Props) {
+  const url = `${gatewayUrl}/oauth/authorize?client_id=vntez_c18f43a315d368109d4d8aca&redirect_uri=https://your-app.com/callback&response_type=code&state=xyz123abc&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256`;
 
   return (
     <div
@@ -97,7 +102,7 @@ export function AuthorizeEndpointCard({ copiedKey, onCopy }: Props) {
       <div className="rounded-xl bg-[#080d16] border border-white/[0.08] p-5 sm:p-6 overflow-x-auto">
         <CodeHighlighter
           language="curl"
-          code={`GET https://vntez-iam.vercel.app/oauth/authorize \\
+          code={`GET ${gatewayUrl}/oauth/authorize \\
   ?client_id=vntez_c18f43a315d368109d4d8aca \\
   &redirect_uri=https://your-app.com/callback \\
   &response_type=code \\
