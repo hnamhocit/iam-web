@@ -38,7 +38,7 @@ export function LandingEndpoints() {
   return (
     <section
       id="endpoints"
-      className="scroll-mt-16 w-full max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-t border-border"
+      className="scroll-mt-16 w-full max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
         <div className="space-y-2 max-w-xl">

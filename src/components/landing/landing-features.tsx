@@ -46,7 +46,7 @@ export function LandingFeatures() {
   return (
     <section
       id="features"
-      className="scroll-mt-16 w-full max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-t border-border"
+      className="scroll-mt-16 w-full max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24"
     >
       <div className="max-w-xl space-y-2 mb-12">
         <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground leading-[1.12]">
