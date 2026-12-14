@@ -1,6 +1,6 @@
 "use client";
 
-import { Code2, Home, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -10,7 +10,6 @@ import {
 } from "@/components/icons/oauth-icons";
 import { SocialButton } from "@/components/social-button";
 import { ModeToggle } from "@/components/ThemeToggle";
-import { Button } from "@/components/ui/button";
 import { VntezLogo } from "@/components/ui/vntez-logo";
 import { useAuthStore } from "@/stores/auth.store";
 
@@ -30,10 +29,6 @@ export function LoginContent() {
       const err = params.get("error");
       const errDesc = params.get("error_description");
       if (err) {
-        console.error("[Login Auth Error]", {
-          error: err,
-          description: errDesc,
-        });
         if (errDesc) {
           setUrlError(`${err}: ${errDesc}`);
         } else if (err === "auth_failed") {
@@ -47,90 +42,65 @@ export function LoginContent() {
     }
   }, []);
 
+  const activeError = urlError || error;
+
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between bg-background text-foreground overflow-hidden">
-      {/* Background Subtle Warm Stone Dot Grid with Smooth Radial Fade */}
-      <div
-        className="pointer-events-none absolute inset-0 text-[#D6D3D1] opacity-45 dark:text-foreground dark:opacity-[0.14] [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_75%)]"
-        style={{
-          backgroundImage: "radial-gradient(currentColor 1.25px, transparent 1.25px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      {/* Ambient Glow (Dark Mode Only) */}
-      <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[400px] w-[600px] rounded-full bg-[#fb291a]/15 blur-[140px] hidden dark:block" />
-
-      {/* 1. UNIFIED TOP HEADER BAR */}
-      <header className="relative z-20 w-full border-b border-border/40 bg-background/60 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full flex flex-col justify-between bg-background text-foreground">
+      {/* Minimal Translucent Header (no border) */}
+      <header className="sticky top-0 z-40 w-full bg-background/80 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
+            className="flex items-center gap-2 hover:opacity-85 transition-opacity"
           >
-            <VntezLogo size={28} />
-            <div className="flex items-center gap-1.5 font-bold tracking-tight">
-              <span className="text-lg text-[#F03E2F]">
+            <VntezLogo size={22} />
+            <div className="flex items-baseline gap-1.5 font-display tracking-[-0.02em]">
+              <span className="text-[15px] font-semibold text-foreground">
                 VNTEZ
               </span>
-              <span className="text-sm font-semibold text-foreground/80">
+              <span className="font-mono text-[11px] font-medium text-muted-foreground">
                 IAM
               </span>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="text-xs h-8 gap-1.5 text-muted-foreground hover:text-foreground"
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              className="text-[13px] font-normal text-muted-foreground hover:text-foreground transition-colors"
             >
-              <Link href="/">
-                <Home className="h-3.5 w-3.5" />
-                <span>Trang chủ</span>
-              </Link>
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="text-xs h-8 gap-1.5 text-muted-foreground hover:text-foreground"
+              Trang chủ
+            </Link>
+            <Link
+              href="/developers"
+              className="text-[13px] font-normal text-muted-foreground hover:text-foreground transition-colors"
             >
-              <Link href="/developers">
-                <Code2 className="h-3.5 w-3.5 text-primary" />
-                <span className="hidden sm:inline">Developers & API</span>
-              </Link>
-            </Button>
-            <div className="h-4 w-[1px] bg-border mx-0.5" />
+              Developers
+            </Link>
             <ModeToggle />
           </div>
         </div>
       </header>
 
-      {/* 2. MAIN CONTENT AREA (Centered & Proportionally Balanced) */}
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-12 sm:px-6 sm:py-16">
-        <div className="w-full max-w-[400px] space-y-6">
-          {/* Headline & Warm Human Copy */}
+      {/* Centered Auth Column */}
+      <main className="min-h-[calc(100vh-8rem)] flex flex-col justify-center items-center px-4 py-10">
+        <div className="w-full max-w-[380px] mx-auto space-y-6">
           <div className="space-y-2 text-center">
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1C1917] dark:text-stone-100">
-              Who <span className="text-[#F03E2F]">I-Am</span>
-              <span className="text-[#1C1917] dark:text-stone-100">?</span>
+            <h1 className="font-display text-3xl font-semibold tracking-[-0.025em] text-foreground">
+              Đăng nhập VNTEZ
             </h1>
-            <p className="text-sm text-[#57534E] dark:text-stone-300 leading-relaxed font-sans max-w-sm mx-auto">
-              Đăng nhập một chạm để vào toàn bộ ứng dụng của bạn. Nhanh gọn,
-              liền mạch và không cần nhớ thêm mật khẩu.
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Xác thực một chạm để truy cập toàn bộ ứng dụng trong hệ sinh thái
+              VNTEZ.
             </p>
           </div>
 
-          {/* Elevated Login Card */}
-          <div className="rounded-2xl border border-[#E7E5E4] dark:border-stone-800 bg-white dark:bg-card p-6 sm:p-8 shadow-[0_2px_12px_rgba(28,25,23,0.04)] dark:shadow-none space-y-5">
-            {/* OAuth Authorize Context Banner */}
+          <div className="space-y-5">
             {isOAuthLogin && (
-              <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-xs text-primary flex items-start gap-2.5">
-                <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" />
+              <div className="rounded-xl bg-card p-3.5 text-xs flex items-start gap-2.5">
+                <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div className="space-y-0.5 text-left">
-                  <p className="font-semibold text-foreground">
+                  <p className="font-medium text-foreground">
                     Yêu cầu kết nối ứng dụng
                   </p>
                   <p className="text-muted-foreground leading-relaxed">
@@ -141,29 +111,26 @@ export function LoginContent() {
               </div>
             )}
 
-            {/* Error Banner */}
-            {(urlError || error) && (
-              <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive space-y-1">
-                <div className="flex justify-between items-start gap-2">
-                  <span className="font-semibold break-words leading-relaxed text-left">
-                    {urlError || error}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setUrlError(null);
-                      clearError();
-                    }}
-                    className="hover:text-destructive/80 font-bold shrink-0 text-base leading-none p-1 cursor-pointer"
-                  >
-                    ×
-                  </button>
-                </div>
+            {activeError && (
+              <div className="rounded-xl bg-destructive/10 p-3.5 text-xs text-destructive flex justify-between items-start gap-2">
+                <span className="font-medium break-words leading-relaxed text-left">
+                  {activeError}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUrlError(null);
+                    clearError();
+                  }}
+                  className="hover:text-destructive/80 font-semibold shrink-0 text-base leading-none p-0.5 cursor-pointer"
+                >
+                  ×
+                </button>
               </div>
             )}
 
-            {/* Interactive OAuth Buttons */}
-            <div className="space-y-3">
+            {/* Social Login */}
+            <div className="space-y-2.5">
               <SocialButton
                 provider="google"
                 label="Tiếp tục với Google"
@@ -181,19 +148,19 @@ export function LoginContent() {
               />
             </div>
 
-            {/* Refined Legal Footer Links */}
-            <p className="text-center text-[11px] text-[#78716C] dark:text-stone-400 leading-relaxed pt-2">
+            {/* Legal Footer */}
+            <p className="text-center text-xs text-muted-foreground leading-relaxed pt-1">
               Bằng việc tiếp tục, bạn đồng ý với{" "}
               <Link
                 href="/terms"
-                className="text-[#78716C] dark:text-stone-400 hover:text-[#1C1917] dark:hover:text-stone-200 hover:underline transition-colors font-medium"
+                className="text-foreground hover:text-primary hover:underline underline-offset-4 transition-colors"
               >
                 Điều khoản
               </Link>{" "}
               và{" "}
               <Link
                 href="/privacy"
-                className="text-[#78716C] dark:text-stone-400 hover:text-[#1C1917] dark:hover:text-stone-200 hover:underline transition-colors font-medium"
+                className="text-foreground hover:text-primary hover:underline underline-offset-4 transition-colors"
               >
                 Bảo mật
               </Link>
@@ -203,13 +170,9 @@ export function LoginContent() {
         </div>
       </main>
 
-      {/* 3. MINIMAL CLEAN FOOTER */}
-      <footer className="relative z-10 py-6 text-center text-xs text-muted-foreground/80 font-mono">
-        <div className="flex items-center justify-center gap-2">
-          <span>© {new Date().getFullYear()} VNTEZ Cloud</span>
-          <span>•</span>
-          <span>v2.0.0</span>
-        </div>
+      {/* Minimal Footer */}
+      <footer className="py-5 text-center text-xs text-muted-foreground font-mono">
+        <span>© {new Date().getFullYear()} VNTEZ Cloud</span>
       </footer>
     </div>
   );

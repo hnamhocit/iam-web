@@ -1,105 +1,67 @@
-import { Layers } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-
 export function PkceFlowDiagram() {
+  const steps = [
+    {
+      num: "01",
+      actor: "Client → Gateway",
+      title: "Chuyển hướng đăng nhập",
+      desc: "Sinh code_verifier và băm SHA-256 tạo code_challenge, chuyển hướng người dùng tới /oauth/authorize.",
+    },
+    {
+      num: "02",
+      actor: "VNTEZ IAM",
+      title: "Cấp Authorization Code",
+      desc: "Xác thực người dùng một chạm, trả về mã code qua URL redirect (hết hạn sau 5 phút, chỉ dùng 1 lần).",
+    },
+    {
+      num: "03",
+      actor: "App → Gateway",
+      title: "Đổi mã lấy Token",
+      desc: "Gửi POST tới /oauth/token cùng code và code_verifier để nhận JWT Access Token.",
+    },
+    {
+      num: "04",
+      actor: "Resource API",
+      title: "Lấy hồ sơ tài khoản",
+      desc: "Đính kèm Bearer token gửi GET tới /oauth/userinfo để nhận sub, email, name và permissions.",
+    },
+  ];
+
   return (
-    <div
-      id="flow"
-      className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/60">
-        <div className="flex items-center gap-3">
-          <Layers className="size-5 text-primary" />
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
-            1. Sơ đồ Luồng Xác thực OAuth 2.0 PKCE
-          </h2>
-        </div>
-        <Badge variant="outline" className="font-mono text-xs font-semibold">
-          RFC 7636 & RFC 6749
-        </Badge>
+    <section id="flow" className="scroll-mt-18 space-y-6">
+      <div className="space-y-1.5">
+        <p className="font-mono text-xs text-muted-foreground">
+          RFC 7636 &amp; RFC 6749
+        </p>
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-foreground">
+          1. Sơ đồ Luồng Xác thực OAuth 2.0 PKCE
+        </h2>
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
+          Quy trình ủy quyền 4 bước sử dụng mã bảo vệ động (Proof Key for Code
+          Exchange) thay thế hoàn toàn secret tĩnh ở máy khách, triệt tiêu nguy
+          cơ bị đánh chặn mã ủy quyền.
+        </p>
       </div>
 
-      <p className="text-sm text-muted-foreground leading-relaxed font-sans">
-        Quy trình ủy quyền 4 bước sử dụng mã bảo vệ động (Proof Key for Code
-        Exchange) thay thế hoàn toàn secret tĩnh ở máy khách, triệt tiêu nguy cơ
-        bị đánh chặn mã ủy quyền.
-      </p>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
-        <div className="rounded-xl border border-border/70 bg-muted/30 p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">
-              Bước 1
-            </span>
-            <span className="text-[11px] font-mono text-muted-foreground">
-              Client ➔ Gateway
-            </span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border rounded-2xl bg-card">
+        {steps.map((step) => (
+          <div key={step.num} className="p-5 sm:p-6 space-y-2.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-display text-xl font-semibold text-muted-foreground/70 tabular-nums">
+                {step.num}
+              </span>
+              <span className="font-mono text-[11px] text-muted-foreground">
+                {step.actor}
+              </span>
+            </div>
+            <h3 className="font-display text-sm font-semibold text-foreground">
+              {step.title}
+            </h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {step.desc}
+            </p>
           </div>
-          <h4 className="font-bold text-sm text-foreground">
-            Chuyển hướng đăng nhập
-          </h4>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Sinh <code>code_verifier</code> và băm SHA-256 tạo{" "}
-            <code>code_challenge</code>, chuyển hướng người dùng tới{" "}
-            <code>/oauth/authorize</code>.
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-border/70 bg-muted/30 p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
-              Bước 2
-            </span>
-            <span className="text-[11px] font-mono text-muted-foreground">
-              VNTEZ IAM
-            </span>
-          </div>
-          <h4 className="font-bold text-sm text-foreground">
-            Cấp Authorization Code
-          </h4>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Xác thực người dùng một chạm, trả về mã <code>code</code> qua URL
-            redirect (hết hạn sau 5 phút, chỉ dùng 1 lần).
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-border/70 bg-muted/30 p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">
-              Bước 3
-            </span>
-            <span className="text-[11px] font-mono text-muted-foreground">
-              App ➔ Gateway
-            </span>
-          </div>
-          <h4 className="font-bold text-sm text-foreground">
-            Đổi mã lấy Token
-          </h4>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Gửi POST tới <code>/oauth/token</code> cùng <code>code</code> và{" "}
-            <code>code_verifier</code> để nhận JWT Access Token.
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-border/70 bg-muted/30 p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-bold text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-md">
-              Bước 4
-            </span>
-            <span className="text-[11px] font-mono text-muted-foreground">
-              Resource API
-            </span>
-          </div>
-          <h4 className="font-bold text-sm text-foreground">
-            Lấy hồ sơ tài khoản
-          </h4>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Đính kèm Bearer token gửi GET tới <code>/oauth/userinfo</code> để
-            nhận thông tin định danh <code>sub</code>, <code>email</code>,{" "}
-            <code>name</code>.
-          </p>
-        </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }

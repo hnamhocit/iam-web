@@ -1,111 +1,85 @@
 "use client";
 
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { VntezLogo } from "@/components/ui/vntez-logo";
 
 export function LandingCtaFooter() {
   return (
     <>
-      {/* 6. PRE-FOOTER CTA SECTION */}
-      <section className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center overflow-hidden">
-        {/* Ambient Glow (Dark Mode Only) */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[350px] w-[550px] rounded-full bg-primary/15 blur-[140px] hidden dark:block" />
+      {/* PRE-FOOTER CTA */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
+        <div className="rounded-2xl bg-card px-6 py-14 sm:px-12 sm:py-20 text-center space-y-5">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground leading-[1.1] max-w-2xl mx-auto">
+            Sẵn sàng kết nối ứng dụng với VNTEZ IAM?
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
+            Đăng ký ứng dụng trong cổng quản trị, cấu hình Redirect URI và hoàn
+            tất kết nối Single Sign-On chuẩn quốc tế trong chưa đầy 5 phút.
+          </p>
 
-        <div className="relative z-10 rounded-2xl border border-border bg-card p-8 sm:p-12 shadow-xs space-y-6">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <VntezLogo size={28} />
-          </div>
-
-          <div className="space-y-3 max-w-2xl mx-auto">
-            <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
-              Sẵn sàng kết nối ứng dụng với VNTEZ IAM?
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
-              Đăng ký ứng dụng trong cổng quản trị, cấu hình Redirect URI và
-              hoàn tất kết nối Single Sign-On chuẩn quốc tế trong chưa đầy 5
-              phút.
-            </p>
-          </div>
-
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-6">
             <Button
               size="lg"
               asChild
-              className="w-full sm:w-auto rounded-xl px-6 h-11 text-sm sm:text-base font-semibold gap-2 cursor-pointer"
+              className="rounded-full px-7 h-11 text-[15px] font-medium"
             >
-              <Link href="/developers">
-                <span>Vào Developer Hub</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <Link href="/developers">Vào Developer Hub</Link>
             </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              asChild
-              className="w-full sm:w-auto rounded-xl px-6 h-11 text-sm sm:text-base font-medium gap-2 cursor-pointer"
+
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1 text-[15px] font-normal text-primary hover:underline underline-offset-4"
             >
-              <Link href="/login">
-                <span>Đăng nhập</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
+              <span>Đăng nhập</span>
+              <ChevronRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 7. FOOTER */}
-      <footer className="border-t border-border/60 bg-muted/20 py-16 text-muted-foreground transition-colors">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* MINIMAL FOOTER */}
+      <footer className="border-t border-border py-14 text-muted-foreground">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-            {/* Col 1: Brand & Status */}
-            <div className="space-y-4">
-              <Link href="/" className="flex items-center gap-2.5 group w-fit">
-                <VntezLogo size={28} />
-                <div className="flex items-center gap-1.5 font-bold tracking-tight">
-                  <span className="text-lg text-[#F03E2F] group-hover:opacity-90 transition-opacity">
-                    VNTEZ
-                  </span>
-                  <span className="rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.2 text-[10px] font-mono font-bold text-primary">
-                    IAM
-                  </span>
-                </div>
-              </Link>
+            <div className="space-y-3">
+              <div className="flex items-baseline gap-1.5 font-display tracking-[-0.02em]">
+                <span className="text-sm font-semibold text-foreground">
+                  VNTEZ
+                </span>
+                <span className="font-mono text-[11px] font-medium text-muted-foreground">
+                  IAM
+                </span>
+              </div>
 
-              <p className="text-muted-foreground max-w-xs leading-relaxed font-sans text-xs">
+              <p className="text-xs text-muted-foreground leading-relaxed max-w-xs">
                 Nền tảng định danh trung tâm và xác thực bảo mật OAuth 2.0 PKCE
-                cho hệ sinh thái công nghệ VNTEZ.
+                cho hệ sinh thái VNTEZ.
               </p>
 
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400">
-                <span className="relative flex size-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
-                </span>
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground">
+                <span className="h-2 w-2 rounded-full bg-success" />
                 <span>All systems operational</span>
               </div>
             </div>
 
-            {/* Col 2: Developers */}
-            <div className="space-y-3">
-              <h4 className="font-display text-sm font-bold text-foreground">
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-semibold text-foreground">
                 Lập trình viên
               </h4>
-              <ul className="space-y-2 text-xs text-muted-foreground">
+              <ul className="space-y-2 text-xs">
                 <li>
                   <Link
                     href="/developers"
-                    className="hover:text-primary transition-colors flex items-center gap-1"
+                    className="hover:text-foreground transition-colors"
                   >
-                    <span>Developer Hub</span>
-                    <ArrowRight className="h-3 w-3 opacity-60" />
+                    Developer Hub
                   </Link>
                 </li>
                 <li>
                   <a
                     href="#endpoints"
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-foreground transition-colors"
                   >
                     REST API Endpoints
                   </a>
@@ -115,27 +89,35 @@ export function LandingCtaFooter() {
                     href="/.well-known/openid-configuration"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-primary transition-colors flex items-center gap-1"
+                    className="hover:text-foreground transition-colors"
                   >
-                    <span>OpenID Configuration</span>
-                    <ExternalLink className="h-3 w-3 opacity-60" />
+                    OpenID Configuration
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/.well-known/jwks.json"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-foreground transition-colors"
+                  >
+                    JWKS Public Keys
                   </a>
                 </li>
               </ul>
             </div>
 
-            {/* Col 3: Ecosystem */}
-            <div className="space-y-3">
-              <h4 className="font-display text-sm font-bold text-foreground">
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-semibold text-foreground">
                 Hệ sinh thái VNTEZ
               </h4>
-              <ul className="space-y-2 text-xs text-muted-foreground">
+              <ul className="space-y-2 text-xs">
                 <li>
                   <a
                     href="https://vntez.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-foreground transition-colors"
                   >
                     VNTEZ Portal
                   </a>
@@ -145,34 +127,25 @@ export function LandingCtaFooter() {
                     href="https://console.vntez.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-foreground transition-colors"
                   >
                     VNTEZ Console
                   </a>
                 </li>
-                <li>
-                  <span className="text-muted-foreground/80">
-                    SoloType (Typing Engine)
-                  </span>
-                </li>
-                <li>
-                  <span className="text-muted-foreground/80">
-                    Workers Hub (Telemetry)
-                  </span>
-                </li>
+                <li>SoloType</li>
+                <li>Workers Hub</li>
               </ul>
             </div>
 
-            {/* Col 4: Pháp lý & An toàn */}
-            <div className="space-y-3">
-              <h4 className="font-display text-sm font-bold text-foreground">
-                Pháp lý & An toàn
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-semibold text-foreground">
+                Pháp lý &amp; An toàn
               </h4>
-              <ul className="space-y-2 text-xs text-muted-foreground">
+              <ul className="space-y-2 text-xs">
                 <li>
                   <Link
                     href="/terms"
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-foreground transition-colors"
                   >
                     Điều khoản sử dụng
                   </Link>
@@ -180,32 +153,24 @@ export function LandingCtaFooter() {
                 <li>
                   <Link
                     href="/privacy"
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-foreground transition-colors"
                   >
                     Chính sách bảo mật
                   </Link>
                 </li>
-                <li>
-                  <span className="text-muted-foreground/80">
-                    Chuẩn RFC 7636 PKCE S256
-                  </span>
-                </li>
-                <li>
-                  <span className="text-muted-foreground/80">
-                    Chuẩn OpenID Connect Core
-                  </span>
-                </li>
+                <li>RFC 7636 PKCE S256</li>
+                <li>OpenID Connect Core</li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
             <p>
-              © {new Date().getFullYear()} VNTEZ Identity & Access Management.
-              Mọi quyền được bảo lưu.
+              © {new Date().getFullYear()} VNTEZ Identity &amp; Access
+              Management.
             </p>
-            <p className="font-mono text-[11px] text-muted-foreground/80">
-              Secured by Cloudflare Workers & Supabase Auth
+            <p className="font-mono text-[11px]">
+              Secured by Cloudflare Workers &amp; Supabase Auth
             </p>
           </div>
         </div>

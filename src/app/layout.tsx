@@ -1,60 +1,32 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Be_Vietnam_Pro,
+  Inter,
   JetBrains_Mono,
-  Plus_Jakarta_Sans,
+  Manrope,
 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { TopProgressBar } from "@/components/ui/top-progress-bar";
 import { cn } from "@/lib/utils";
 
-// Primary Font for Body & UI: 100% Vietnamese support, pristine baseline and diacritics
-const beVietnamPro = Be_Vietnam_Pro({
-  weight: ["300", "400", "500", "600", "700"],
+const inter = Inter({
   subsets: ["latin", "vietnamese"],
   variable: "--font-sans",
   display: "swap",
-  fallback: [
-    "system-ui",
-    "-apple-system",
-    "BlinkMacSystemFont",
-    "Segoe UI",
-    "Roboto",
-    "sans-serif",
-  ],
 });
 
-// Display Font for Headings, Metrics & Numbers: geometric, high-impact big tech display
-const plusJakartaSans = Plus_Jakarta_Sans({
+const manrope = Manrope({
   weight: ["500", "600", "700", "800"],
   subsets: ["latin", "vietnamese"],
   variable: "--font-display",
   display: "swap",
-  fallback: [
-    "system-ui",
-    "-apple-system",
-    "BlinkMacSystemFont",
-    "Segoe UI",
-    "Roboto",
-    "sans-serif",
-  ],
 });
 
-// Code & Tech Glyphs: Terminal, API specs, Configs
 const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin", "vietnamese"],
   variable: "--font-mono",
   display: "swap",
-  fallback: [
-    "ui-monospace",
-    "SFMono-Regular",
-    "Menlo",
-    "Monaco",
-    "Consolas",
-    "monospace",
-  ],
 });
 
 const siteUrl =
@@ -68,8 +40,8 @@ const siteUrl =
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
-    { media: "(prefers-color-scheme: dark)", color: "#18181B" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -206,24 +178,14 @@ export default function RootLayout({
     <html
       lang="vi"
       className={cn(
-        beVietnamPro.variable,
-        plusJakartaSans.variable,
+        inter.variable,
+        manrope.variable,
         jetbrainsMono.variable,
-        "font-sans antialiased selection:bg-[#fb291a]/20 selection:text-[#fb291a]",
+        "font-sans antialiased selection:bg-primary/20 selection:text-primary",
       )}
       suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased font-sans">

@@ -1,10 +1,9 @@
 "use client";
 
-import { Check, Copy, ExternalLink, Terminal } from "lucide-react";
+import { Check, ChevronRight, Copy } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { CodeHighlighter } from "@/components/developers/code-highlighter";
-import { Button } from "@/components/ui/button";
 import { CODE_EXAMPLES } from "./code-examples-data";
 
 export function LandingCodeSandbox() {
@@ -23,114 +22,89 @@ export function LandingCodeSandbox() {
   return (
     <section
       id="sandbox"
-      className="scroll-mt-20 relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-border/50"
+      className="scroll-mt-16 w-full max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-t border-border"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
-        <div className="space-y-2">
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Tích hợp với 3 dòng mã hoặc 1 Prompt AI
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div className="space-y-2 max-w-xl">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground leading-[1.12]">
+            Tích hợp với 3 dòng mã hoặc 1 Prompt AI.
           </h2>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
             Chọn mã nguồn mẫu hoặc sao chép Master Prompt cho Cursor, Windsurf,
             Claude Code để trợ lý AI tự động cài đặt luồng xác thực an toàn.
           </p>
         </div>
 
-        <Button
-          variant="outline"
-          size="sm"
-          asChild
-          className="shrink-0 rounded-xl h-9 px-4 text-xs font-medium gap-2 border-border"
+        <Link
+          href="/developers"
+          className="inline-flex items-center gap-1 text-sm font-normal text-primary hover:underline underline-offset-4 shrink-0"
         >
-          <Link href="/developers">
-            <Terminal className="h-3.5 w-3.5 text-primary" />
-            <span>Vào Developer Hub</span>
-            <ExternalLink className="h-3 w-3 opacity-60" />
-          </Link>
-        </Button>
+          <span>Vào Developer Hub</span>
+          <ChevronRight className="h-4 w-4" />
+        </Link>
       </div>
 
-      {/* Modern Flat IDE Container */}
-      <div className="rounded-2xl border border-zinc-800 bg-[#090d16] overflow-hidden text-zinc-200">
-        {/* Top Bar: macOS dots + Tabs + Copy */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 bg-[#05080f] px-4 sm:px-6 py-3">
-          <div className="flex items-center gap-3 sm:gap-4 overflow-x-auto">
-            {/* Window dots */}
-            <div className="flex items-center gap-2 shrink-0">
-              <div className="size-3 rounded-full bg-rose-500/80" />
-              <div className="size-3 rounded-full bg-amber-500/80" />
-              <div className="size-3 rounded-full bg-emerald-500/80" />
-            </div>
-
-            {/* Language Tabs */}
-            <div className="flex items-center gap-1.5 pl-2 overflow-x-auto">
-              {(
-                Object.keys(CODE_EXAMPLES) as (keyof typeof CODE_EXAMPLES)[]
-              ).map((key) => {
-                const item = CODE_EXAMPLES[key];
-                const Icon = item.icon;
-                const isActive = activeTab === key;
-                return (
-                  <button
-                    key={key}
-                    onClick={() => setActiveTab(key)}
-                    type="button"
-                    className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? "bg-zinc-800 text-white font-semibold shadow-xs border border-zinc-700/60"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-850"
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5 text-primary" />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+      {/* Flat Dark Code Container */}
+      <div className="rounded-2xl border border-border bg-surface-code overflow-hidden text-surface-code-foreground">
+        {/* Top Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 sm:px-5 py-2.5">
+          <div className="flex items-center gap-1 overflow-x-auto">
+            {(
+              Object.keys(CODE_EXAMPLES) as (keyof typeof CODE_EXAMPLES)[]
+            ).map((key) => {
+              const item = CODE_EXAMPLES[key];
+              const isActive = activeTab === key;
+              return (
+                <button
+                  key={key}
+                  onClick={() => setActiveTab(key)}
+                  type="button"
+                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? "bg-white/15 text-surface-code-foreground"
+                      : "text-surface-code-muted hover:text-surface-code-foreground"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Right: Copy Button */}
           <button
             onClick={handleCopy}
             type="button"
-            className="flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-700/80 px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:text-white transition-all cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 px-3 py-1 text-xs font-medium text-surface-code-foreground transition-colors cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="text-emerald-400 font-semibold">
-                  Đã sao chép!
-                </span>
+                <Check className="h-3.5 w-3.5 text-success" />
+                <span className="text-success">Đã sao chép</span>
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                <span>Sao chép mã</span>
+                <span>Sao chép</span>
               </>
             )}
           </button>
         </div>
 
-        {/* Code View Area */}
-        <div className="p-4 sm:p-6 overflow-x-auto max-h-[500px] font-mono leading-relaxed bg-[#090d16]">
+        {/* Code Area */}
+        <div className="p-5 sm:p-6 overflow-x-auto max-h-[460px] font-mono leading-relaxed">
           {activeTab === "curl" ? (
             <CodeHighlighter code={activeSnippet.code} language="curl" />
           ) : (
-            <pre className="whitespace-pre-wrap text-zinc-300 font-mono text-xs sm:text-sm leading-relaxed">
+            <pre className="whitespace-pre-wrap text-surface-code-foreground/90 font-mono text-xs sm:text-sm leading-relaxed">
               {activeSnippet.code}
             </pre>
           )}
         </div>
 
-        {/* Footer info in IDE */}
-        <div className="flex items-center justify-between border-t border-zinc-800 bg-[#05080f] px-4 sm:px-6 py-2.5 text-[11px] font-mono text-zinc-400">
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span>Ready for production</span>
-          </span>
-          <span className="text-zinc-500 truncate">
-            {activeSnippet.filename}
-          </span>
+        {/* Footer info */}
+        <div className="flex items-center justify-between border-t border-white/[0.08] px-4 sm:px-5 py-2 text-[11px] font-mono text-surface-code-muted">
+          <span>Ready for production</span>
+          <span className="truncate">{activeSnippet.filename}</span>
         </div>
       </div>
     </section>

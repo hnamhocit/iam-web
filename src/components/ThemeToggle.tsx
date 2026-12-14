@@ -86,7 +86,7 @@ export function ModeToggle({ className = "" }: { className?: string }) {
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary/40 ${className}`}
+        className={`inline-flex h-8 w-8 items-center justify-center rounded-full ${className}`}
       />
     );
   }
@@ -109,7 +109,7 @@ export function ModeToggle({ className = "" }: { className?: string }) {
       onClick={() => setTheme(nextTheme)}
       title={`Chủ đề: ${label}`}
       aria-label={`Chuyển chủ đề. Hiện tại: ${label}`}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary/40 text-secondary-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${className}`}
+      className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer ${className}`}
     >
       {currentTheme === "system" ? (
         <MonitorIcon />

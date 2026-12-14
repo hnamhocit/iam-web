@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Code2, Lock, ShieldCheck } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -8,103 +8,73 @@ const PROTOCOL_STEPS = [
   {
     step: "01",
     title: "PKCE Authorize",
-    detail: "Sinh code_challenge (S256) & state chống CSRF",
+    detail: "Sinh code_challenge (S256) và state chống CSRF.",
   },
   {
     step: "02",
     title: "Token Exchange",
-    detail: "Đổi authorization code lấy JWT Access Token",
+    detail: "Đổi authorization code lấy JWT Access Token.",
   },
   {
     step: "03",
     title: "Verify Local JWKS",
-    detail: "Xác thực chữ ký RS256 qua /.well-known/jwks.json",
+    detail: "Xác thực chữ ký RS256 qua /.well-known/jwks.json.",
   },
   {
     step: "04",
     title: "Single Sign-Out",
-    detail: "Thu hồi phiên đồng bộ trên toàn bộ hệ sinh thái",
+    detail: "Thu hồi phiên đồng bộ trên toàn hệ sinh thái.",
   },
 ];
 
 export function LandingHero() {
   return (
-    <section className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-16 sm:pb-20 overflow-hidden">
-      {/* Subtle Ambient Glow */}
-      <div className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-[380px] w-[680px] rounded-full bg-primary/10 blur-[140px] dark:bg-primary/15" />
+    <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 pt-20 sm:pt-28 pb-20 sm:pb-24">
+      <div className="mx-auto max-w-3xl text-center space-y-5">
+        <p className="font-mono text-xs tracking-wide text-muted-foreground">
+          OAuth 2.0 PKCE · OpenID Connect · RS256 JWKS
+        </p>
 
-      {/* Subtle Dot Grid */}
-      <div
-        className="pointer-events-none absolute inset-0 text-border opacity-55 dark:opacity-25 [mask-image:linear-gradient(to_bottom,black_10%,black_45%,transparent_80%)]"
-        style={{
-          backgroundImage:
-            "radial-gradient(currentColor 1.2px, transparent 1.2px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-3xl text-center space-y-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1 text-xs font-mono text-muted-foreground shadow-xs">
-          <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-          <span>OAuth 2.0 PKCE · OpenID Connect · RS256 JWKS</span>
-        </div>
-
-        <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-foreground leading-[1.08]">
-          Xác thực một chạm cho{" "}
-          <span className="text-primary">hệ sinh thái VNTEZ.</span>
+        <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-semibold tracking-[-0.03em] text-foreground leading-[1.08]">
+          Xác thực một chạm cho hệ sinh thái VNTEZ.
         </h1>
 
-        <p className="mx-auto max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed font-sans">
+        <p className="mx-auto max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed font-normal">
           Nền tảng Single Sign-On chuẩn RFC 7636 &amp; OIDC. Tích hợp nhanh với
           SDK hoặc gọi trực tiếp REST API với khả năng verify JWT local qua
           JWKS.
         </p>
 
-        {/* Clear Primary / Secondary CTA Hierarchy */}
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <div className="pt-3 flex flex-wrap items-center justify-center gap-6">
           <Button
             size="lg"
             asChild
-            className="rounded-xl gap-2 text-sm sm:text-base font-semibold px-6 h-11 cursor-pointer shadow-sm"
+            className="rounded-full px-7 h-11 text-[15px] font-medium"
           >
-            <Link href="/developers">
-              <Code2 className="h-4 w-4" />
-              <span>Tài liệu Developers</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <Link href="/login">Đăng nhập SSO</Link>
           </Button>
 
-          <Button
-            variant="outline"
-            size="lg"
-            asChild
-            className="rounded-xl gap-2 text-sm sm:text-base font-semibold px-6 h-11 cursor-pointer bg-card hover:bg-muted/60"
+          <Link
+            href="/developers"
+            className="inline-flex items-center gap-1 text-[15px] font-normal text-primary hover:underline underline-offset-4"
           >
-            <Link href="/login">
-              <Lock className="h-4 w-4 text-muted-foreground" />
-              <span>Đăng nhập SSO</span>
-            </Link>
-          </Button>
+            <span>Tài liệu Developers</span>
+            <ChevronRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
 
-      {/* Compact 4-Step Architecture Strip */}
-      <div className="relative z-10 mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      {/* Flat 4-Step Grid */}
+      <div className="mt-20 sm:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border rounded-2xl bg-card">
         {PROTOCOL_STEPS.map((item) => (
-          <div
-            key={item.step}
-            className="rounded-2xl border border-border bg-card/90 p-5 space-y-2 shadow-xs"
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">
-                {item.step}
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            </div>
-            <h3 className="font-display text-sm font-bold text-foreground">
+          <div key={item.step} className="p-6 sm:p-7 space-y-2.5">
+            <span className="block font-display text-2xl font-semibold tracking-[-0.02em] text-muted-foreground/70 tabular-nums">
+              {item.step}
+            </span>
+            <h3 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-foreground">
               {item.title}
             </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
+            <p className="text-[13px] text-muted-foreground leading-relaxed">
               {item.detail}
             </p>
           </div>

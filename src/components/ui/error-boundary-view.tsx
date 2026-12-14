@@ -74,7 +74,7 @@ export function ErrorBoundaryView({
           >
             <VntezLogo size={28} />
             <div className="flex items-center gap-1.5 font-bold tracking-tight">
-              <span className="text-base sm:text-lg bg-gradient-to-r from-[#ff7a50] via-[#fb291a] to-[#e3062a] bg-clip-text text-transparent">
+              <span className="text-base sm:text-lg font-display font-semibold text-foreground">
                 VNTEZ
               </span>
               <span className="text-sm font-semibold text-foreground/80">

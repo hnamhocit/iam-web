@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Cổng định danh và xác thực tập trung cho toàn bộ hệ sinh thái kỹ thuật số VNTEZ.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FAFAFA",
-    theme_color: "#E5484D",
+    background_color: "#FFFFFF",
+    theme_color: "#0071E3",
     categories: ["utilities", "security", "developer"],
     icons: [
       {

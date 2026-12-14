@@ -1,3 +1,4 @@
+import { EyeOff, Lock, ShieldCheck, UserCheck } from "lucide-react";
 import type { Metadata } from "next";
 import {
   type LegalAccent,
@@ -39,20 +40,32 @@ export default function PrivacyPage() {
       backHref="/login"
       footerLink={{ href: "/terms", label: "← Điều khoản sử dụng" }}
     >
-      <section className="rounded-xl border border-border bg-card/40 p-5 dark:bg-white/[0.025]">
-        <h2 className="mb-3 text-base font-semibold text-foreground">
+      <section className="rounded-2xl bg-card p-6 sm:p-7 space-y-4">
+        <h2 className="font-display text-base font-semibold tracking-[-0.01em] text-foreground">
           Tóm tắt nhanh
         </h2>
-        <ul className="space-y-1.5 text-sm text-foreground/75">
-          <li>
-            ✅ Chỉ thu thập dữ liệu cần thiết để vận hành xác thực và đồng bộ.
-          </li>
-          <li>🔒 Truyền qua HTTPS, xử lý theo nguyên tắc tối thiểu.</li>
-          <li>
-            🚫 Không bán dữ liệu cá nhân cho bên thứ ba vì mục đích quảng cáo.
-          </li>
-          <li>🗑️ Bạn có quyền truy cập, chỉnh sửa, xuất hoặc xóa dữ liệu.</li>
-        </ul>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-muted-foreground leading-relaxed">
+          <div className="flex items-start gap-2.5">
+            <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+            <span>
+              Chỉ thu thập dữ liệu cần thiết để vận hành xác thực và đồng bộ.
+            </span>
+          </div>
+          <div className="flex items-start gap-2.5">
+            <Lock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+            <span>Truyền qua HTTPS, xử lý theo nguyên tắc tối thiểu.</span>
+          </div>
+          <div className="flex items-start gap-2.5">
+            <EyeOff className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+            <span>
+              Không bán dữ liệu cá nhân cho bên thứ ba vì mục đích quảng cáo.
+            </span>
+          </div>
+          <div className="flex items-start gap-2.5">
+            <UserCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+            <span>Bạn có quyền truy cập, chỉnh sửa, xuất hoặc xóa dữ liệu.</span>
+          </div>
+        </div>
       </section>
 
       <LegalSection n={1} title="Phạm vi áp dụng" accent={accent}>

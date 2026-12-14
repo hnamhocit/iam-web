@@ -1,61 +1,49 @@
 "use client";
 
-import { ArrowRight, Code2 } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+
+const ENDPOINTS = [
+  {
+    method: "GET",
+    path: "/oauth/authorize",
+    title: "Giao diện Ủy quyền SSO",
+    desc: "Chuyển hướng trình duyệt tới cổng xác thực với app_id và code_challenge PKCE.",
+    params: "app_id, redirect_uri, response_type, code_challenge",
+  },
+  {
+    method: "POST",
+    path: "/oauth/token",
+    title: "Trao đổi Authorization Code",
+    desc: "Xác thực SHA-256 của code_verifier và cấp phát JWT Access Token.",
+    params: "grant_type, code, app_id, code_verifier, redirect_uri",
+  },
+  {
+    method: "GET",
+    path: "/oauth/userinfo",
+    title: "Truy vấn Hồ sơ & Quyền hạn",
+    desc: "Gửi Bearer token và X-App-Id để nhận hồ sơ OIDC cùng roles và permissions.",
+    params: "Authorization: Bearer <token>, X-App-Id",
+  },
+  {
+    method: "GET",
+    path: "/oauth/logout",
+    title: "Đăng xuất Tập trung (OIDC)",
+    desc: "Đăng xuất RP-Initiated đồng bộ và chuyển hướng về redirect_url an toàn.",
+    params: "post_logout_redirect_uri, redirect_url",
+  },
+];
 
 export function LandingEndpoints() {
-  const endpoints = [
-    {
-      step: "01",
-      method: "GET",
-      methodColor:
-        "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-      path: "/oauth/authorize",
-      title: "Giao diện Ủy quyền SSO",
-      desc: "Chuyển hướng trình duyệt tới cổng xác thực. Hỗ trợ nhận diện qua app_id (hoặc client_id) kèm code_challenge PKCE.",
-      params: "app_id, redirect_uri, response_type, code_challenge",
-    },
-    {
-      step: "02",
-      method: "POST",
-      methodColor: "bg-[#fb291a]/10 text-[#fb291a] border-[#fb291a]/20",
-      path: "/oauth/token",
-      title: "Trao đổi Authorization Code",
-      desc: "Xác thực băm SHA-256 của code_verifier ngay tại Cloudflare Edge và cấp phát Access Token JWT cùng thời hạn hiệu lực.",
-      params: "grant_type, code, app_id, code_verifier, redirect_uri",
-    },
-    {
-      step: "03",
-      method: "GET",
-      methodColor:
-        "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-      path: "/oauth/userinfo",
-      title: "Truy vấn Hồ sơ & Quyền hạn",
-      desc: "Gửi kèm Header Authorization: Bearer <token> và X-App-Id để nhận hồ sơ OIDC cùng Role và ma trận quyền hạn tương ứng.",
-      params: "Authorization: Bearer <token>, X-App-Id",
-    },
-    {
-      step: "04",
-      method: "GET",
-      methodColor:
-        "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
-      path: "/oauth/logout",
-      title: "Đăng xuất Tập trung (OIDC)",
-      desc: "Đăng xuất RP-Initiated đồng bộ. Tự động thanh lọc toàn bộ cookie và token phiên làm việc, chuyển hướng về redirect_url an toàn.",
-      params: "post_logout_redirect_uri, redirect_url",
-    },
-  ];
-
   return (
     <section
       id="endpoints"
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-border/50"
+      className="scroll-mt-16 w-full max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-t border-border"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div className="space-y-2 max-w-2xl">
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            4 Endpoints Chuẩn REST Kết nối Độc lập
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="space-y-2 max-w-xl">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground leading-[1.12]">
+            4 Endpoints Chuẩn REST.
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
             Tuân thủ hoàn toàn đặc tả OAuth 2.0 (RFC 6749) và OpenID Connect
@@ -63,59 +51,38 @@ export function LandingEndpoints() {
           </p>
         </div>
 
-        <Button
-          variant="outline"
-          size="sm"
-          asChild
-          className="rounded-xl h-9 px-4 text-xs font-medium shrink-0 gap-2 border-border bg-card hover:bg-muted/60 text-foreground shadow-xs cursor-pointer"
+        <Link
+          href="/developers"
+          className="inline-flex items-center gap-1 text-sm font-normal text-primary hover:underline underline-offset-4 shrink-0"
         >
-          <Link href="/developers">
-            <Code2 className="h-3.5 w-3.5 text-primary" />
-            <span>Xem thông số đầy đủ (Spec)</span>
-            <ArrowRight className="h-3 w-3" />
-          </Link>
-        </Button>
+          <span>Xem thông số đầy đủ</span>
+          <ChevronRight className="h-4 w-4" />
+        </Link>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {endpoints.map((ep) => (
+      {/* Crisp Flat Architectural List */}
+      <div className="divide-y divide-border border-y border-border">
+        {ENDPOINTS.map((ep) => (
           <div
             key={ep.path}
-            className="group relative rounded-2xl border border-border bg-card p-5 shadow-xs transition-colors hover:border-primary/35 flex flex-col justify-between space-y-4"
+            className="py-6 grid grid-cols-1 md:grid-cols-[90px_220px_1fr] gap-3 md:gap-6 items-baseline"
           >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span
-                  className={`rounded-lg border px-2.5 py-0.5 font-mono text-xs font-bold ${ep.methodColor}`}
-                >
-                  {ep.method}
-                </span>
-                <span className="font-mono text-xs text-muted-foreground font-semibold">
-                  Bước {ep.step}
-                </span>
-              </div>
+            <span className="font-mono text-xs font-medium text-muted-foreground">
+              {ep.method}
+            </span>
 
-              <div>
-                <h4 className="font-mono text-sm font-bold text-foreground group-hover:text-primary transition-colors">
-                  {ep.path}
-                </h4>
-                <p className="text-xs font-semibold text-foreground/90 mt-1">
-                  {ep.title}
-                </p>
-              </div>
+            <span className="font-mono text-sm font-semibold text-foreground">
+              {ep.path}
+            </span>
 
-              <p className="text-xs text-muted-foreground leading-relaxed font-sans">
+            <div className="space-y-1">
+              <p className="text-sm font-medium text-foreground">{ep.title}</p>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 {ep.desc}
               </p>
-            </div>
-
-            <div className="pt-3 border-t border-border/40 font-mono text-[10px] text-muted-foreground/80 truncate">
-              <span className="text-foreground/70 font-semibold block mb-0.5">
-                Tham số chính:
-              </span>
-              <span className="text-muted-foreground truncate block">
+              <p className="font-mono text-xs text-muted-foreground/80 pt-1">
                 {ep.params}
-              </span>
+              </p>
             </div>
           </div>
         ))}
