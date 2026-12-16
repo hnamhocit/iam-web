@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { ConsentScreen } from "@/components/oauth/consent-screen";
 import { OAuthErrorView } from "@/components/oauth/oauth-error-view";
 import { getApp, saveOAuthCode } from "@/lib/supabase/admin";
+import { hasMatchingOAuthConsent, recordIamAuditLog } from "@/lib/supabase/consents-audit";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -172,8 +173,13 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
   }
 
   // Nếu ĐÃ ĐĂNG NHẬP:
-  // Tự động bypass consent screen nếu là ứng dụng nội bộ VNTEZ (trừ khi prompt=consent)
-  if (app.is_internal && prompt !== "consent") {
+  // Tự động cấp mã nếu là ứng dụng nội bộ VNTEZ HOẶC người dùng đã chấp thuận consent trước đó (trừ khi prompt=consent)
+  const alreadyConsented =
+    !app.is_internal && prompt !== "consent"
+      ? await hasMatchingOAuthConsent(user.id, targetAppId, scope)
+      : false;
+
+  if ((app.is_internal || alreadyConsented) && prompt !== "consent") {
     const authCode = crypto.randomBytes(32).toString("hex");
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
 
@@ -188,6 +194,14 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
     });
 
     if (!saved) return <OAuthErrorView title="Authorization unavailable" desc="Please start a new authorization request." />;
+    await recordIamAuditLog({
+      actorId: user.id,
+      appId: targetAppId,
+      action: app.is_internal ? "oauth.authorize.internal" : "oauth.authorize.consented",
+      targetType: "oauth_code",
+      targetId: targetAppId,
+      changes: { scope: scope || "openid profile email" },
+    });
     const targetUrl = new URL(redirect_uri);
     targetUrl.searchParams.set("code", authCode);
     if (state) targetUrl.searchParams.set("state", state);

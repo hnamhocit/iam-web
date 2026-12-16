@@ -13,6 +13,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireGlobalAdmin } from "../security/require-admin";
 import { requireActiveIdentity } from "../security/identity";
 import { supabaseAdmin } from "../supabase/admin";
+import { recordIamAuditLog, upsertOAuthConsent } from "../supabase/consents-audit";
 import { hashClientSecret } from "../security/credentials";
 
 /**
@@ -25,6 +26,7 @@ export async function authorizeAppAction(params: {
   state?: string;
   codeChallenge?: string;
   codeChallengeMethod?: string;
+  scope?: string;
 }) {
   const supabase = await createClient();
   const {
@@ -82,6 +84,16 @@ export async function authorizeAppAction(params: {
   if (!saved) {
     throw new Error("Không thể khởi tạo mã xác thực OAuth");
   }
+
+  await upsertOAuthConsent(user.id, targetAppId, params.scope);
+  await recordIamAuditLog({
+    actorId: user.id,
+    appId: targetAppId,
+    action: "oauth.consent.granted",
+    targetType: "oauth_consent",
+    targetId: targetAppId,
+    changes: { scope: params.scope || "openid profile email" },
+  });
 
   // 5. Chuẩn bị URL chuyển hướng
   const redirectUrl = new URL(params.redirectUri);
