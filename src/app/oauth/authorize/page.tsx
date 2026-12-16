@@ -28,6 +28,7 @@ interface AuthorizePageProps {
     code_challenge?: string;
     code_challenge_method?: string;
     scope?: string;
+    prompt?: string;
   }>;
 }
 
@@ -43,6 +44,7 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
     code_challenge,
     code_challenge_method,
     scope,
+    prompt,
   } = params;
 
   // Xác định app identifier: ưu tiên app_id, tương thích ngược client_id
@@ -147,8 +149,11 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
 
   if (identityError && user) return <OAuthErrorView title="Authentication unavailable" desc="Please sign in again." />;
 
-  // Nếu CHƯA ĐĂNG NHẬP: Lưu lại toàn bộ query param và chuyển hướng tới form Login
-  if (!user) {
+  const forceReauth = prompt === "login" || prompt === "select_account";
+
+  // Nếu CHƯA ĐĂNG NHẬP hoặc client yêu cầu chọn lại tài khoản (prompt=login/select_account):
+  // Lưu lại toàn bộ query param (bỏ prompt để không bị vòng lặp) và chuyển hướng tới form Login
+  if (!user || forceReauth) {
     const currentQuery = new URLSearchParams();
     currentQuery.set("app_id", targetAppId);
     currentQuery.set("client_id", targetAppId);
@@ -161,12 +166,14 @@ async function AuthorizeContent({ searchParams }: AuthorizePageProps) {
     if (scope) currentQuery.set("scope", scope);
 
     const fullAuthorizeUrl = `/oauth/authorize?${currentQuery.toString()}`;
-    redirect(`/login?redirect_url=${encodeURIComponent(fullAuthorizeUrl)}`);
+    const loginParams = new URLSearchParams({ redirect_url: fullAuthorizeUrl });
+    if (forceReauth && prompt) loginParams.set("prompt", prompt);
+    redirect(`/login?${loginParams.toString()}`);
   }
 
   // Nếu ĐÃ ĐĂNG NHẬP:
-  // Tự động bypass consent screen nếu là ứng dụng nội bộ VNTEZ
-  if (app.is_internal) {
+  // Tự động bypass consent screen nếu là ứng dụng nội bộ VNTEZ (trừ khi prompt=consent)
+  if (app.is_internal && prompt !== "consent") {
     const authCode = crypto.randomBytes(32).toString("hex");
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
 

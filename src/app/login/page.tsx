@@ -29,22 +29,27 @@ export const metadata: Metadata = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ redirect_url?: string }>;
+  searchParams: Promise<{ redirect_url?: string; prompt?: string }>;
 }) {
   await connection();
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const params = await searchParams;
+  const forceReauth =
+    params.prompt === "login" || params.prompt === "select_account";
 
-  // Nếu người dùng đã đăng nhập sẵn
-  if (user) {
-    const params = await searchParams;
-    const returnTo = safeReturnTo(params.redirect_url);
-    if (returnTo) {
-      redirect(returnTo);
+  if (!forceReauth) {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    // Nếu người dùng đã đăng nhập sẵn và không yêu cầu đổi tài khoản
+    if (user) {
+      const returnTo = safeReturnTo(params.redirect_url);
+      if (returnTo) {
+        redirect(returnTo);
+      }
+      redirect("/");
     }
-    redirect("/");
   }
 
   return <LoginContent />;

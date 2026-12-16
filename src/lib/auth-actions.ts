@@ -18,7 +18,11 @@ export async function signInWithOAuth(provider: Provider, returnTo?: string) {
 
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
-    options: { redirectTo: cb.toString() },
+    options: {
+      redirectTo: cb.toString(),
+      queryParams:
+        provider === "google" ? { prompt: "select_account" } : undefined,
+    },
   });
 
   if (error) throw new Error(error.message);

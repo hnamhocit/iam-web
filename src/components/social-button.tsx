@@ -30,13 +30,16 @@ export function SocialButton({
     clearError();
     startLoading(provider);
     try {
-      const raw = new URLSearchParams(window.location.search).get(
-        "redirect_url",
-      );
+      const searchParams = new URLSearchParams(window.location.search);
+      const raw = searchParams.get("redirect_url");
+      const promptParam = searchParams.get("prompt");
       const returnTo = safeReturnTo(raw);
 
       // Khởi tạo Supabase client chuẩn trình duyệt để lưu PKCE verifier trực tiếp vào cookie
       const supabase = createClient();
+      if (promptParam === "login" || promptParam === "select_account") {
+        await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+      }
       const redirectUri = new URL("/auth/callback", getNavigationOrigin());
       if (returnTo) {
         redirectUri.searchParams.set("redirect_url", returnTo);
@@ -46,6 +49,8 @@ export function SocialButton({
         provider,
         options: {
           redirectTo: redirectUri.toString(),
+          queryParams:
+            provider === "google" ? { prompt: "select_account" } : undefined,
         },
       });
 
