@@ -8,7 +8,7 @@ import { CODE_EXAMPLES } from "./code-examples-data";
 
 export function LandingCodeSandbox() {
   const [activeTab, setActiveTab] =
-    useState<keyof typeof CODE_EXAMPLES>("aiPrompt");
+    useState<keyof typeof CODE_EXAMPLES>("typescript");
   const [copied, setCopied] = useState(false);
 
   const activeSnippet = CODE_EXAMPLES[activeTab];
@@ -59,9 +59,9 @@ export function LandingCodeSandbox() {
                   key={key}
                   onClick={() => setActiveTab(key)}
                   type="button"
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? "bg-white/15 text-surface-code-foreground"
+                      ? "bg-white/14 text-surface-code-foreground"
                       : "text-surface-code-muted hover:text-surface-code-foreground"
                   }`}
                 >
@@ -74,7 +74,7 @@ export function LandingCodeSandbox() {
           <button
             onClick={handleCopy}
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 px-3 py-1 text-xs font-medium text-surface-code-foreground transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md bg-white/10 hover:bg-white/15 px-3 py-1 text-xs font-medium text-surface-code-foreground transition-colors cursor-pointer"
           >
             {copied ? (
               <>
@@ -94,6 +94,8 @@ export function LandingCodeSandbox() {
         <div className="p-5 sm:p-6 overflow-x-auto max-h-[460px] font-mono leading-relaxed">
           {activeTab === "curl" ? (
             <CodeHighlighter code={activeSnippet.code} language="curl" />
+          ) : activeTab === "typescript" ? (
+            <CodeHighlighter code={activeSnippet.code} language="typescript" />
           ) : (
             <pre className="whitespace-pre-wrap text-surface-code-foreground/90 font-mono text-xs sm:text-sm leading-relaxed">
               {activeSnippet.code}

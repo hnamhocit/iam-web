@@ -103,6 +103,13 @@
   --sidebar-accent-foreground: #1d1d1f;
   --sidebar-border: rgba(0, 0, 0, 0.08);
   --sidebar-ring: rgba(0, 113, 227, 0.35);
+
+  /* Scoped Authentication Surface Tokens */
+  --auth-brand-surface: #0b0b0d;
+  --auth-brand-elevated: #141417;
+  --auth-brand-border: rgba(255, 255, 255, 0.09);
+  --auth-brand-foreground: #f5f5f7;
+  --auth-brand-muted: #8e8e93;
 }
 
 .dark {
@@ -157,5 +164,25 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+}
+
+@keyframes auth-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.auth-signal-path {
+  stroke-dasharray: 4 8;
+  animation: auth-dash-flow 2.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-signal-path {
+    animation: none;
   }
 }

@@ -8,29 +8,36 @@ const ENDPOINTS = [
     method: "GET",
     path: "/oauth/authorize",
     title: "Giao diện Ủy quyền SSO",
-    desc: "Chuyển hướng trình duyệt tới cổng xác thực với app_id và code_challenge PKCE.",
-    params: "app_id, redirect_uri, response_type, code_challenge",
+    desc: "Chuyển hướng trình duyệt tới cổng xác thực PKCE S256, hỗ trợ prompt=select_account và lưu consent.",
+    params: "client_id, redirect_uri, response_type=code, code_challenge, prompt",
   },
   {
     method: "POST",
     path: "/oauth/token",
-    title: "Trao đổi Authorization Code",
-    desc: "Xác thực SHA-256 của code_verifier và cấp phát JWT Access Token.",
-    params: "grant_type, code, app_id, code_verifier, redirect_uri",
+    title: "Cấp & Xoay vòng Token",
+    desc: "Đổi authorization_code lấy access_token + refresh_token, hoặc xoay vòng với grant_type=refresh_token.",
+    params: "grant_type, code | refresh_token, client_id, code_verifier",
+  },
+  {
+    method: "POST",
+    path: "/oauth/revoke",
+    title: "Thu hồi Refresh Token (RFC 7009)",
+    desc: "Vô hiệu hóa refresh_token tức thì và ghi nhận audit log bảo mật.",
+    params: "token, client_id",
   },
   {
     method: "GET",
     path: "/oauth/userinfo",
-    title: "Truy vấn Hồ sơ & Quyền hạn",
-    desc: "Gửi Bearer token và X-App-Id để nhận hồ sơ OIDC cùng roles và permissions.",
+    title: "Truy vấn Hồ sơ & Quyền hạn RBAC",
+    desc: "Gửi Bearer token và X-App-Id để nhận hồ sơ OIDC cùng roles và permissions theo từng ứng dụng.",
     params: "Authorization: Bearer <token>, X-App-Id",
   },
   {
     method: "GET",
     path: "/oauth/logout",
     title: "Đăng xuất Tập trung (OIDC)",
-    desc: "Đăng xuất RP-Initiated đồng bộ và chuyển hướng về redirect_url an toàn.",
-    params: "post_logout_redirect_uri, redirect_url",
+    desc: "Đăng xuất RP-Initiated đồng bộ phiên SSO và chuyển hướng về post_logout_redirect_uri an toàn.",
+    params: "post_logout_redirect_uri",
   },
 ];
 
@@ -43,7 +50,7 @@ export function LandingEndpoints() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
         <div className="space-y-2 max-w-xl">
           <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground leading-[1.12]">
-            4 Endpoints Chuẩn REST.
+            5 Endpoints Chuẩn OAuth 2.0.
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
             Tuân thủ hoàn toàn đặc tả OAuth 2.0 (RFC 6749) và OpenID Connect

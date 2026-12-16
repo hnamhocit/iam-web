@@ -84,7 +84,7 @@ export function SocialButton({
       onClick={handleClick}
       disabled={isAnyLoading}
       className={cn(
-        "group relative flex h-11 w-full items-center justify-center rounded-xl border border-border bg-background px-4 text-[14px] font-medium text-foreground transition-colors disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
+        "group relative flex h-11 w-full cursor-pointer items-center justify-center rounded-lg border border-input bg-background px-4 text-sm font-medium text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50",
         providerStyles,
         className,
       )}
