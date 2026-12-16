@@ -3,7 +3,7 @@
 import { Check, ChevronRight, Copy } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { CodeHighlighter } from "@/components/developers/code-highlighter";
+import { CodeHighlighter } from "./code-highlighter";
 import { CODE_EXAMPLES } from "./code-examples-data";
 
 export function LandingCodeSandbox() {

@@ -1,64 +1,9 @@
-import type { Metadata } from "next";
-import { connection } from "next/server";
-import { Suspense } from "react";
-import { DeveloperHub } from "@/components/developers/developer-hub";
-import { createClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Tài liệu Kỹ thuật & OAuth 2.0 API",
-  description:
-    "Tài liệu tích hợp và hướng dẫn kết nối Single Sign-On OAuth 2.0 PKCE & OpenID Connect cho hệ sinh thái VNTEZ IAM.",
-  alternates: {
-    canonical: "/developers",
-  },
-  openGraph: {
-    title: "Tài liệu Kỹ thuật & OAuth 2.0 API | VNTEZ IAM",
-    description:
-      "Tài liệu tích hợp và hướng dẫn kết nối Single Sign-On OAuth 2.0 PKCE & OpenID Connect cho hệ sinh thái VNTEZ IAM.",
-    url: "/developers",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tài liệu Kỹ thuật & OAuth 2.0 API | VNTEZ IAM",
-    description:
-      "Tài liệu tích hợp và hướng dẫn kết nối Single Sign-On OAuth 2.0 PKCE & OpenID Connect cho hệ sinh thái VNTEZ IAM.",
-  },
-};
-
-async function DevelopersContent() {
-  await connection();
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://vntez-iam.vercel.app";
-
-  let mappedUser = null;
-  if (user) {
-    const meta = user.user_metadata ?? {};
-    mappedUser = {
-      id: user.id,
-      name: meta.full_name || meta.name || user.email?.split("@")[0] || "User",
-      email: user.email ?? "",
-      avatar: meta.avatar_url || meta.picture || null,
-    };
-  }
-
-  return <DeveloperHub user={mappedUser} siteUrl={siteUrl} />;
-}
+const DOCS_IAM_URL =
+  process.env.NEXT_PUBLIC_DOCS_URL ||
+  "https://vntez-docs.vercel.app/en/docs/cloud/vntez-iam";
 
 export default function DevelopersPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen w-full items-center justify-center bg-background">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-        </div>
-      }
-    >
-      <DevelopersContent />
-    </Suspense>
-  );
+  redirect(DOCS_IAM_URL);
 }
